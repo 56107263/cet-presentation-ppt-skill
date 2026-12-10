@@ -1,5 +1,5 @@
 "use strict";
-// Shared theme behaviour. Each theme (journal, lab, editorial, swiss) overrides the parts that
+// Shared theme behaviour. Each theme (broadsheet, lab, editorial, swiss) overrides the parts that
 // give it its look; layouts only call these primitives, so every layout works in every theme.
 const { W, H, mix } = require("../util");
 const { fitSize, plain, textWidth, balance } = require("../fit");

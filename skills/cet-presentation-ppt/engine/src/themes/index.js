@@ -12,10 +12,14 @@ const STYLES = {
   editorial: require("./editorial"),
   swiss: require("./swiss"),
 };
-// optional extra styles that may not be present in every copy
-for (const extra of ["journal"]) { try { STYLES[extra] = require("./" + extra); } catch { /* not installed */ } }
 // letters used in the docs and in the user's own words (F 报纸 / B 实验台卡片 / C 杂志 / D 瑞士网格)
-const ALIAS = { f: "broadsheet", b: "lab", c: "editorial", d: "swiss", a: "journal", "报纸": "broadsheet", newspaper: "broadsheet", "实验台": "lab", "实验台卡片": "lab", "杂志": "editorial", "瑞士": "swiss", "瑞士网格": "swiss", "手账": "journal" };
+const ALIAS = { f: "broadsheet", b: "lab", c: "editorial", d: "swiss", "报纸": "broadsheet", newspaper: "broadsheet", "实验台": "lab", "实验台卡片": "lab", "杂志": "editorial", "瑞士": "swiss", "瑞士网格": "swiss" };
+// extra style files dropped into this folder (module.exports = (palette) => theme; optional .letter / .aliases) load automatically
+for (const f of require("fs").readdirSync(__dirname)) {
+  const k = f.replace(/\.js$/, "");
+  if (!f.endsWith(".js") || STYLES[k] || ["base", "index"].includes(k)) continue;
+  try { const m = require("./" + f); if (typeof m !== "function") continue; STYLES[k] = m; for (const a of [m.letter, ...(m.aliases || [])].filter(Boolean)) ALIAS[a] = k; } catch { /* skip */ }
+}
 
 function styleName(s) { const k = String(s || "broadsheet").trim().toLowerCase(); const n = STYLES[k] ? k : ALIAS[k]; return n && STYLES[n] ? n : null; }
 

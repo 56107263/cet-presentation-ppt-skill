@@ -10,7 +10,7 @@ cetppt <command> [options]
   new <folder>                    create a talk folder with a content.js template
   build <folder> [opts]           make the .pptx deck(s) in <folder>/out
       --only <name>                 just one presenter
-      --style journal|lab|editorial|swiss   --palette green|ocean|clay|plum
+      --style broadsheet|lab|editorial|swiss   --palette green|ocean|clay|plum
       --layout 0-3                  force one layout variant (default: presenter i gets i % 4)
   docs <folder>                   make the Word files (script + cue card per presenter, summary)
   check <folder>                  word count / timing, citations vs references, years, photos, text fit
