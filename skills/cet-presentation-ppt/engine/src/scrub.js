@@ -2,7 +2,7 @@
 // Remove metadata that can identify you: EXIF/GPS in photos, author fields in Office files.
 const sharp = require("sharp");
 const JSZip = require("jszip");
-const { fs, path, blankCore } = require("./util");
+const { fs, path, stampCore } = require("./util");
 
 async function scrubImage(f) {
   const buf = fs.readFileSync(f);
@@ -13,7 +13,7 @@ async function scrubImage(f) {
 async function scrubOffice(f) {
   const zip = await JSZip.loadAsync(fs.readFileSync(f));
   const core = zip.file("docProps/core.xml");
-  if (core) zip.file("docProps/core.xml", blankCore(await core.async("string")));
+  if (core) zip.file("docProps/core.xml", stampCore(await core.async("string")));
   const app = zip.file("docProps/app.xml");
   if (app) zip.file("docProps/app.xml", (await app.async("string")).replace(/<Company>[^<]*<\/Company>/, "<Company></Company>").replace(/<Manager>[^<]*<\/Manager>/, "<Manager></Manager>"));
   for (const n of Object.keys(zip.files)) if (/^(ppt|word)\/comments|^docProps\/custom\.xml$/.test(n)) zip.remove(n);

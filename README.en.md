@@ -96,7 +96,7 @@ This tool helps you **prepare your own talk**; it is not a ghost-writing service
 
 ## Privacy
 
-- **No watermark.** Slides and Word files carry no tool name or link, and the author, company and similar file properties are left empty, so your computer's user name never appears. The only small print on a slide is the photo credit, which the photo licences require; your own photos get none.
+- **No visible watermark.** Slides and Word files show no tool name, link or logo. The only mark is hidden in the file properties (File → Info), where the author reads "Better call Saul"; the other properties are empty, so your computer's user name never appears. The only small print on a slide is the photo credit, which the photo licences require; your own photos get none.
 - `cetppt scrub` removes photo EXIF/GPS data and author fields in Office files.
 - The repository includes a pre-commit privacy scan (`scripts/privacy-scan.js`). Enable it with `git config core.hooksPath .githooks`.
 

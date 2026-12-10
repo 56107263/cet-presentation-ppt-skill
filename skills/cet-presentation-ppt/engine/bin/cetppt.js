@@ -18,7 +18,7 @@ cetppt <command> [options]
   render <folder|file.pptx>       PDF + PNG previews + contact sheet (needs LibreOffice and Python)
   images search "<query>" [--n 12]          find free photos on Wikimedia Commons
   images get <folder> <key> "<File:…>"      download one into img/raw/<key>.jpg and record its credit
-  scrub <folder|file>             remove metadata (EXIF in photos, author fields in .pptx/.docx)
+  scrub <folder|file>             remove metadata (EXIF in photos; personal author fields in .pptx/.docx)
   doctor                          check that everything needed is installed
 `;
 

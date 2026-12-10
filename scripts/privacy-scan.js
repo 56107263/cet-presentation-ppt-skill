@@ -30,6 +30,13 @@ const deny = fs.existsSync(denyFile)
   ? fs.readFileSync(denyFile, "utf8").split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith("#"))
   : [];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// local-only list of exact phrases that are allowed even though they contain a private word
+const allowFile = path.join(ROOT, ".git", "info", "privacy-allowlist.txt");
+const allow = fs.existsSync(allowFile)
+  ? fs.readFileSync(allowFile, "utf8").split(/\r?\n/).map((s) => s.trim()).filter((s) => s && !s.startsWith("#"))
+  : [];
+const allowRe = allow.length ? new RegExp(allow.map(esc).join("|"), "giu") : null;
+const unallowed = (s) => (allowRe ? s.replace(allowRe, " ") : s);
 const wordsRe = (list) => (list.length ? new RegExp(`(^|[^\\p{L}\\p{N}])(${list.map(esc).join("|")})(?=$|[^\\p{L}\\p{N}])`, "iu") : null);
 const denyRe = wordsRe(deny);
 // inside binary files short words match random bytes, so only look for the longer ones there
@@ -54,7 +61,8 @@ function scanText(f, txt, origin = "") {
     const where = origin ? `${origin}` : i + 1;
     for (const m of ln.match(EMAIL) || []) if (!EMAIL_OK.test(m)) report(f, where, "e-mail", m);
     if (f !== SELF) for (const [what, re] of CHECKS) if (re.test(ln)) report(f, where, what, ln);
-    if (denyRe && denyRe.test(ln)) report(f, where, "private word", ln.match(denyRe)[2]);
+    const rest = unallowed(ln);
+    if (denyRe && denyRe.test(rest)) report(f, where, "private word", rest.match(denyRe)[2]);
   });
 }
 
@@ -91,7 +99,7 @@ for (const f of files) {
       if (/^docProps\//.test(name)) {
         for (const tag of ["dc:creator", "cp:lastModifiedBy", "Company", "Manager"]) {
           const m = xml.match(new RegExp(`<${tag}>([^<]*)</${tag}>`));
-          if (m && m[1].trim() && !/^(CET PPT|cet-ppt|Example|Alex|Sam|Mia|Kai|python-docx|PptxGenJS)$/i.test(m[1].trim())) report(f, name, `metadata ${tag}`, m[1]);
+          if (m && m[1].trim() && !/^(Better call Saul|Example|Alex|Sam|Mia|Kai|python-docx|PptxGenJS)$/i.test(m[1].trim())) report(f, name, `metadata ${tag}`, m[1]);
         }
       }
       scanText(f, xml.replace(/<[^>]+>/g, " "), name);

@@ -40,14 +40,18 @@ function photoRef(p) {
   return { key: p.key, caption: p.caption || "", pos: p.pos || "centre" };
 }
 
-// Empty the author-type fields of an Office core.xml (docProps/core.xml): no names, no tool name, no watermark.
-function blankCore(xml) {
-  return xml
-    .replace(/<dc:creator>[^<]*<\/dc:creator>/, "<dc:creator></dc:creator>")
-    .replace(/<cp:lastModifiedBy>[^<]*<\/cp:lastModifiedBy>/, "<cp:lastModifiedBy></cp:lastModifiedBy>")
-    .replace(/<dc:subject>[^<]*<\/dc:subject>/, "<dc:subject></dc:subject>")
-    .replace(/<dc:description>[^<]*<\/dc:description>/, "<dc:description></dc:description>")
-    .replace(/<cp:keywords>[^<]*<\/cp:keywords>/, "<cp:keywords></cp:keywords>");
+// Office file properties (docProps/core.xml). Nothing is ever shown on the slides or pages; the only mark is
+// this text in the hidden author fields. Subject, description and keywords are emptied.
+const FILE_MARK = "Better call Saul";
+function stampCore(xml) {
+  const set = (x, tag, val) => {
+    const re = new RegExp(`<${tag}(?:\\s[^>]*)?(?:/>|>[^<]*</${tag}>)`);
+    return re.test(x) ? x.replace(re, `<${tag}>${val}</${tag}>`) : x.replace("</cp:coreProperties>", `<${tag}>${val}</${tag}></cp:coreProperties>`);
+  };
+  let x = set(xml, "dc:creator", FILE_MARK);
+  x = set(x, "cp:lastModifiedBy", FILE_MARK);
+  for (const t of ["dc:subject", "dc:description", "cp:keywords"]) x = x.replace(new RegExp(`<${t}>[^<]*</${t}>`), `<${t}></${t}>`);
+  return x;
 }
 
-module.exports = { blankCore, W, H, b64, hexRgb, rgbHex, mix, clamp, pad2, oneLine, cap, wordCount, mmss, ensureDir, readJson, slug, xmlEsc, rng, photoRef, path, fs };
+module.exports = { FILE_MARK, stampCore, W, H, b64, hexRgb, rgbHex, mix, clamp, pad2, oneLine, cap, wordCount, mmss, ensureDir, readJson, slug, xmlEsc, rng, photoRef, path, fs };

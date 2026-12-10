@@ -2,12 +2,12 @@
 // Build .pptx decks: one per presenter (mode "each", default) or one shared deck (mode "one").
 const PptxGenJS = require("pptxgenjs");
 const JSZip = require("jszip");
-const { fs, path, ensureDir, slug, blankCore } = require("./util");
+const { fs, path, ensureDir, slug, stampCore } = require("./util");
 const { makeTheme } = require("./themes");
 const LAYOUTS = require("./layouts");
 
 // PowerPoint has no "hanging indent" option in pptxgenjs, so patch the XML of the shape named RefList.
-// Also empty the document metadata (author, last modified by, subject, company): no names, no tool name, no watermark.
+// Also set the hidden file properties (see stampCore in util.js); nothing visible is added.
 async function postProcess(buf, meta = {}) {
   const zip = await JSZip.loadAsync(buf);
   for (const name of Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))) {
@@ -22,7 +22,7 @@ async function postProcess(buf, meta = {}) {
   const core = "docProps/core.xml";
   if (zip.file(core)) {
     let xml = await zip.file(core).async("string");
-    zip.file(core, blankCore(xml));
+    zip.file(core, stampCore(xml));
   }
   const app = "docProps/app.xml";
   if (zip.file(app)) zip.file(app, (await zip.file(app).async("string")).replace(/<Company>[^<]*<\/Company>/, "<Company></Company>"));

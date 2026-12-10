@@ -40,4 +40,4 @@
 ## Sharing
 
 - Run `cetppt scrub <folder>` before sending files. It clears author fields and photo EXIF.
-- The engine adds no watermark, tool name or link anywhere. The only small print is the photo credit, which free licences (CC BY, CC BY-SA) require, so keep it. The user's own photos (`{ "own": true }` in `credits.json`) get no credit line.
+- Nothing visible marks the files: no watermark, tool name or link (the hidden author property reads "Better call Saul"). The only small print is the photo credit, which free licences (CC BY, CC BY-SA) require, so keep it. The user's own photos (`{ "own": true }` in `credits.json`) get no credit line.

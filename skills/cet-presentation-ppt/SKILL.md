@@ -46,7 +46,7 @@ Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
   - The reference list is A→Z with a hanging indent.
   - Italicise the journal name and volume, the titles of reports, web pages and media releases, and magazine or newspaper names.
   - In `refs`, write each entry as `[normal, italic, normal]`. Details are in `references/apa7.md`.
-- **Privacy:** never put the user's personal details (full name, student ID, email, course code) into files unless they ask. The engine adds no watermark, tool name or link to slides or documents and leaves the author fields empty; never add one. Run `cetppt scrub <folder>` before sharing.
+- **Privacy:** never put the user's personal details (full name, student ID, email, course code) into files unless they ask. The engine shows no watermark, tool name or link on slides or pages (the only mark is the hidden author property, "Better call Saul"); never add anything visible. Run `cetppt scrub <folder>` before sharing.
 
 ## 3 · Commands
 
