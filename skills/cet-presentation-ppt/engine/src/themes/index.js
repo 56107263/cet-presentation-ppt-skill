@@ -1,0 +1,31 @@
+"use strict";
+// style × palette → theme object
+const PALETTES = {
+  green: { accent: "2E7D4F", deep: "17402A", soft: "E3F0E6", accent2: "E0A43A" },
+  ocean: { accent: "1F6FA8", deep: "123A5C", soft: "E2EEF7", accent2: "E07A3A" },
+  clay: { accent: "B5562F", deep: "5A2A17", soft: "F6E6DC", accent2: "3F7F7A" },
+  plum: { accent: "7A3E7A", deep: "3D1F3D", soft: "F1E4F0", accent2: "D9A441" },
+};
+const STYLES = {
+  broadsheet: require("./broadsheet"),
+  lab: require("./lab"),
+  editorial: require("./editorial"),
+  swiss: require("./swiss"),
+};
+// optional extra styles that may not be present in every copy
+for (const extra of ["journal"]) { try { STYLES[extra] = require("./" + extra); } catch { /* not installed */ } }
+// letters used in the docs and in the user's own words (F 报纸 / B 实验台卡片 / C 杂志 / D 瑞士网格)
+const ALIAS = { f: "broadsheet", b: "lab", c: "editorial", d: "swiss", a: "journal", "报纸": "broadsheet", newspaper: "broadsheet", "实验台": "lab", "实验台卡片": "lab", "杂志": "editorial", "瑞士": "swiss", "瑞士网格": "swiss", "手账": "journal" };
+
+function styleName(s) { const k = String(s || "broadsheet").trim().toLowerCase(); const n = STYLES[k] ? k : ALIAS[k]; return n && STYLES[n] ? n : null; }
+
+function makeTheme(style, palette) {
+  const name = styleName(style);
+  if (!name) throw new Error(`Unknown style "${style}". Use one of: ${Object.keys(STYLES).join(", ")}`);
+  let P = PALETTES[palette || "green"];
+  if (!P && palette && typeof palette === "object") P = { ...PALETTES.green, ...palette };
+  if (!P) throw new Error(`Unknown palette "${palette}". Use one of: ${Object.keys(PALETTES).join(", ")} (or an object with accent/deep/soft/accent2 hex colours)`);
+  return STYLES[name](P);
+}
+
+module.exports = { makeTheme, PALETTES, STYLES, styleName };

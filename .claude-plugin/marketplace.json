@@ -1,0 +1,14 @@
+{
+  "name": "cet-presentation-ppt-skill",
+  "displayName": "CET Presentation PPT Skill",
+  "description": "Student presentation decks (.pptx) and speaker Word files: research, fact-check, APA 7, script + cue card, one designed deck per presenter.",
+  "version": "0.1.0",
+  "owner": { "name": "56107263", "url": "https://github.com/56107263" },
+  "repository": "https://github.com/56107263/cet-presentation-ppt-skill",
+  "license": "MIT",
+  "keywords": ["presentation", "pptx", "powerpoint", "slides", "speech", "apa7", "students", "english"],
+  "categories": ["Productivity", "Education"],
+  "plugins": [
+    { "name": "cet-presentation-ppt-skill", "description": "Build presentation decks and speaker documents for student group talks", "version": "0.1.0", "source": "./" }
+  ]
+}

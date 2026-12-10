@@ -1,0 +1,23 @@
+name: Bug / 问题
+description: Something does not build or looks wrong / 生成失败或显示不对
+body:
+  - type: markdown
+    attributes:
+      value: "Please remove names, student IDs, emails and course codes before posting. 发帖前请删掉姓名、学号、邮箱和课程代码。"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 发生了什么
+      description: Command you ran, what you expected, what you got. A screenshot of the slide helps.
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: System / 系统
+      placeholder: "macOS 15 / Windows 11, Node 20, PowerPoint or Keynote or LibreOffice"
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `node bin/cetppt.js doctor`
+      render: text

@@ -1,0 +1,9 @@
+name: Idea / 建议
+description: A new style, layout or check / 新风格、新版式或新检查
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea / 想法
+    validations:
+      required: true

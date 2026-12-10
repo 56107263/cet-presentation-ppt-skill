@@ -1,0 +1,42 @@
+{
+  "sydney-cbd": {
+    "title": "File:Skylines of the Sydney Central Business District from Sydney Harbour Bridge, 2026, 01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Skylines_of_the_Sydney_Central_Business_District_from_Sydney_Harbour_Bridge,_2026,_01.jpg",
+    "artist": "Chris Olszewski",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "desc": "Skylines of the Sydney Central Business District from Sydney Harbour Bridge, 2026"
+  },
+  "office": {
+    "title": "File:C4DI interior coworking space 2025.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:C4DI_interior_coworking_space_2025.jpg",
+    "artist": "Influence Media",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "desc": "Interior of the refurbished coworking area at C4DI in Hull, part of the 2025 ten-year anniversary redesign."
+  },
+  "tokyo-gov": {
+    "title": "File:TokyoMetropolitanGovernmentOffice.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:TokyoMetropolitanGovernmentOffice.jpg",
+    "artist": "Markus Leupold-Löwenthal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "desc": "Metropolitan Government Building in Shinjuku, Tôkyô, Japan"
+  },
+  "parliament": {
+    "title": "File:Parliament House at dusk, Canberra ACT.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Parliament_House_at_dusk,_Canberra_ACT.jpg",
+    "artist": "Thennicke",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "desc": "Blue hour photo of Parliament House, Canberra Australia. This image is an HDR composite, stitched from 4 different exposures."
+  },
+  "cafe": {
+    "title": "File:AUS Melbourne, Central Business District, Degraves Street 001.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:AUS_Melbourne,_Central_Business_District,_Degraves_Street_001.jpg",
+    "artist": "-wuppertaler",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "desc": "Im Central Business District, Melbourne, Victoria, Australien."
+  }
+}

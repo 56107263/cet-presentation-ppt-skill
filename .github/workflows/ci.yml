@@ -1,0 +1,41 @@
+name: build-example
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: skills/cet-presentation-ppt/engine
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: node bin/cetppt.js doctor
+      - name: Build the example in every style and layout
+        shell: bash
+        run: |
+          for s in broadsheet lab editorial swiss; do
+            for l in 0 1 2 3; do
+              node bin/cetppt.js build ../../../examples/four-day-week --style $s --layout $l --suffix "-$s-L$l"
+            done
+          done
+          node bin/cetppt.js docs ../../../examples/four-day-week
+          node bin/cetppt.js check ../../../examples/four-day-week
+      - name: Privacy scan
+        working-directory: .
+        run: node scripts/privacy-scan.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: example-${{ matrix.os }}
+          path: examples/four-day-week/out/

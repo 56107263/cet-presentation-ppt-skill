@@ -1,0 +1,16 @@
+{
+  "name": "cet-presentation-ppt-engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Builds presentation decks (.pptx) and speaker documents (.docx) from a content file.",
+  "license": "MIT",
+  "type": "commonjs",
+  "bin": { "cetppt": "bin/cetppt.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "docx": "^9.5.0",
+    "jszip": "^3.10.1",
+    "pptxgenjs": "^4.0.1",
+    "sharp": "^0.34.0"
+  }
+}

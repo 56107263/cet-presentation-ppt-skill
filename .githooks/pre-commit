@@ -1,0 +1,4 @@
+#!/bin/sh
+# Blocks commits that contain e-mails, personal paths, phone numbers, document metadata,
+# EXIF, or any word listed in .git/info/privacy-denylist.txt (local only, never committed).
+node scripts/privacy-scan.js --staged || exit 1
