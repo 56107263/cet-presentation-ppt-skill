@@ -32,7 +32,7 @@ Start from `cetppt new <folder>` (it copies `templates/content.template.js`). A 
 | `pron[[word, how]]`, `qa[[q, a]]`, `facts[[fact, source]]` | Word files |
 | `refs[[normal, italic, normal]]` | Slide 6 and Word files |
 
-**Photos** are written as `"key"` or `["key", "caption", "position"]`. The file is `img/raw/<key>.jpg` and the credit comes from `img/credits.json`. Position is `centre` (default), `top`, `bottom`, `left` or `right`, and sets which part survives the crop.
+**Photos** are written as `"key"` or `["key", "caption", "position"]`. The file is `img/raw/<key>.jpg` and the credit comes from `img/credits.json`. For a photo the user took themselves, add `"<key>": { "own": true }` to `credits.json`: no credit line is printed for it. Position is `centre` (default), `top`, `bottom`, `left` or `right`, and sets which part survives the crop.
 
 **Stats and cases** use `{ big: "31%", label: "what it means", note: "who / when", cite: "(ABS, 2025)" }`. Keep `big` short: one line, about 10 characters or fewer.
 

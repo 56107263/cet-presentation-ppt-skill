@@ -2,7 +2,8 @@
 // Word files: one "script + cue card" per presenter, and one summary for the group.
 const docx = require("docx");
 const { Document, Packer, Paragraph, TextRun, Table, TableRow, TableCell, WidthType, AlignmentType, BorderStyle, ShadingType, HeadingLevel } = docx;
-const { fs, path, ensureDir, slug, wordCount, mmss } = require("./util");
+const { fs, path, ensureDir, slug, wordCount, mmss, blankCore } = require("./util");
+const JSZip = require("jszip");
 const { plainRef } = require("./project");
 
 const ZH = process.platform === "darwin" ? "PingFang SC" : "Microsoft YaHei";
@@ -103,11 +104,14 @@ function summaryDoc(proj) {
 
 async function write(file, children) {
   const doc = new Document({
-    creator: "CET PPT", lastModifiedBy: "CET PPT", title: path.basename(file, ".docx"),
+    creator: "", lastModifiedBy: "", title: path.basename(file, ".docx"),
     styles: { default: { document: { run: { font: font(), size: 22 } } } },
     sections: [{ properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1134, bottom: 1134, left: 1440, right: 1440 } } }, children }],
   });
-  fs.writeFileSync(file, await Packer.toBuffer(doc));
+  // empty the author fields (the docx library fills in a default name when they are blank)
+  const zip = await JSZip.loadAsync(await Packer.toBuffer(doc));
+  zip.file("docProps/core.xml", blankCore(await zip.file("docProps/core.xml").async("string")));
+  fs.writeFileSync(file, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
   return file;
 }
 

@@ -86,7 +86,7 @@ node bin/cetppt.js render my-talk       # 预览图
 
 ## 隐私
 
-- 生成的文件作者一律写 "CET PPT"，不会带上你电脑的用户名。
+- **没有水印**：幻灯片和 Word 上不印任何工具名或链接，文件属性里的作者、公司等也全部留空，不会带上你电脑的用户名。每页底部的小字只有照片署名（照片许可要求的，用自己的照片就没有）。
 - `cetppt scrub` 会清掉照片 EXIF/GPS 和 Office 文件里的作者信息。
 - 仓库自带提交前隐私扫描（`scripts/privacy-scan.js`）。贡献代码前可以开启：`git config core.hooksPath .githooks`
 

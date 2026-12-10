@@ -69,7 +69,7 @@ async function photoBuf(proj, key, wIn, hIn, o = {}) {
 // "Artist · CC BY-SA 4.0" for the small credit line on each slide
 function credit(proj, key) {
   const c = proj.credits[key];
-  if (!c) return null;
+  if (!c || c.own) return null; // { "own": true } = the user's own photo: no credit line
   let a = String(c.artist || "").replace(/\s*\(.*$/, "").replace(/^photo taken by flickr user /i, "").replace(/^User:/, "").trim();
   if (!a || /Unknown author/i.test(a)) a = "Unknown photographer";
   return `${a} · ${c.license || "see source"}`;

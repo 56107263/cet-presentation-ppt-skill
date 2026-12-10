@@ -40,4 +40,14 @@ function photoRef(p) {
   return { key: p.key, caption: p.caption || "", pos: p.pos || "centre" };
 }
 
-module.exports = { W, H, b64, hexRgb, rgbHex, mix, clamp, pad2, oneLine, cap, wordCount, mmss, ensureDir, readJson, slug, xmlEsc, rng, photoRef, path, fs };
+// Empty the author-type fields of an Office core.xml (docProps/core.xml): no names, no tool name, no watermark.
+function blankCore(xml) {
+  return xml
+    .replace(/<dc:creator>[^<]*<\/dc:creator>/, "<dc:creator></dc:creator>")
+    .replace(/<cp:lastModifiedBy>[^<]*<\/cp:lastModifiedBy>/, "<cp:lastModifiedBy></cp:lastModifiedBy>")
+    .replace(/<dc:subject>[^<]*<\/dc:subject>/, "<dc:subject></dc:subject>")
+    .replace(/<dc:description>[^<]*<\/dc:description>/, "<dc:description></dc:description>")
+    .replace(/<cp:keywords>[^<]*<\/cp:keywords>/, "<cp:keywords></cp:keywords>");
+}
+
+module.exports = { blankCore, W, H, b64, hexRgb, rgbHex, mix, clamp, pad2, oneLine, cap, wordCount, mmss, ensureDir, readJson, slug, xmlEsc, rng, photoRef, path, fs };
