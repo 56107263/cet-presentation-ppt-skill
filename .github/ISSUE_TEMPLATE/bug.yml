@@ -15,7 +15,7 @@ body:
     id: env
     attributes:
       label: System / 系统
-      placeholder: "macOS 15 / Windows 11, Node 20, PowerPoint or Keynote or LibreOffice"
+      placeholder: "macOS 15 / Windows 11, Node 20, PowerPoint 365 / Keynote / WPS"
   - type: textarea
     id: doctor
     attributes:

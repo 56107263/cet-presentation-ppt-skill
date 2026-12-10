@@ -30,7 +30,7 @@ function charW(ch, m) {
 // Measured advance widths (em) for the deck fonts — see tools/calibrate-fonts.js
 let METRICS = {};
 try { METRICS = require("./metrics.json"); } catch { /* fall back to the averages above */ }
-const SAFETY = 1.03; // PowerPoint / LibreOffice / Keynote differ slightly
+const SAFETY = 1.03; // PowerPoint / Keynote / WPS differ slightly
 
 // width (inches) of a string at `pt`
 function textWidth(str, pt, font = "Arial", o = {}) {

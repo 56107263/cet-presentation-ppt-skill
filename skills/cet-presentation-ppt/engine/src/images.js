@@ -47,6 +47,7 @@ async function photoBuf(proj, key, wIn, hIn, o = {}) {
     buf = await placeholder(wIn, hIn, key, o.tint);
   } else {
     let im = sharp(src).rotate().resize(PW, PH, { fit: "cover", position: o.pos || "centre" });
+    if (o.mod) im = im.modulate(o.mod); // light colour grading, e.g. { saturation: 0.9, brightness: 0.95 }
     if (o.mode === "gray") buf = await im.grayscale().linear(o.contrast || 1.12, -12).toColourspace("srgb").png().toBuffer();
     else if (o.mode === "duo") {
       const { data, info } = await im.grayscale().normalise().raw().toBuffer({ resolveWithObject: true });

@@ -1,5 +1,5 @@
 "use strict";
-// D · Swiss grid (瑞士网格): white, heavy sans, one colour field, grayscale photos, huge numbers.
+// D · Swiss grid (瑞士网格): white, heavy sans, one colour field, colour photos, huge numbers.
 const base = require("./base");
 const images = require("../images");
 const { iconPng } = require("../icons");
@@ -14,7 +14,6 @@ module.exports = (P) => {
     fonts: { head: "Arial Black", body: "Arial", cite: "Arial", stat: "Arial Black" },
     titleBold: false,
     bodySize: 14,
-    photoMode: "gray",
 
     bg(X) { X.slide.background = { color: c.bg }; },
 
@@ -35,7 +34,7 @@ module.exports = (P) => {
       if (!ref) return;
       X.used.push(ref.key);
       const capH = ref.caption && !o.noCaption ? 0.3 : 0;
-      X.slide.addImage({ data: await images.photo(X.proj, ref.key, b.w, b.h - capH, { pos: ref.pos, mode: "gray", tint: "D8D8D8" }), x: b.x, y: b.y, w: b.w, h: b.h - capH });
+      X.slide.addImage({ data: await images.photo(X.proj, ref.key, b.w, b.h - capH, { pos: ref.pos, tint: "D8D8D8" }), x: b.x, y: b.y, w: b.w, h: b.h - capH });
       if (capH) base.fit(X, ref.caption.toUpperCase(), { x: b.x, y: b.y + b.h - capH + 0.07, w: b.w, h: capH - 0.07 }, { font: "Arial", size: 8.5, min: 7, bold: true, charSpacing: 1, color: c.muted, quiet: true });
     },
 
@@ -94,3 +93,4 @@ module.exports = (P) => {
   };
   return T;
 };
+module.exports.letter = "d";

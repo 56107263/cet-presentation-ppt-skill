@@ -2,39 +2,111 @@
 
 [English](README.en.md) · 中文
 
-一个给 Claude 用的开源技能（skill）：帮学生把英语课堂演讲从**选题分工 → 找资料核事实 → 写讲稿 → 做 PPT → 出提词卡**一条龙做完。
+一个开源技能（skill），**Claude Code 和 Codex 都能用**：帮学生把英语课堂演讲从**选题分工 → 找资料核事实 → 写讲稿 → 做 PPT → 出提词卡**一条龙做完。
 
 - 每位讲者一份**设计好的 PPT**：同组同一风格，但每人版式不同，看得出是一组、又不是复制粘贴。
 - 每位讲者一份 **Word**：左栏提示卡，右栏英文讲稿，每段下面附中文意思；另有发音、可能被问的问题、参考文献。
 - 全组一份**总结 Word**：分工与时长、结构、用到的事实、来源年份、APA 提醒、图片署名。
 - 内置检查：时长（145 词/分）、正文引用 ↔ 参考文献是否对得上、APA 7 小错、来源是否够新、图片是否有署名、文字是否放得下。
 - 照片来自 Wikimedia Commons，自动记录作者和许可，署名自动印在每页底部。
+- **14 种风格**，每种都有 4 套版式，照片一律彩色。
 
-![四种风格的封面](docs/gallery/overview.jpg)
+![十四种风格的封面](docs/gallery/overview.jpg)
 
-## 四种风格
+## 这些要求已经全部内置
 
-| | 风格 | 样子 |
-|---|---|---|
-| F | 报纸 `broadsheet` | 报头、双线、黑白照片、衬线大标题 |
-| B | 实验台卡片 `lab` | 六边形网格、圆角白卡片、培养皿式数字 |
-| C | 杂志 `editorial` | 暖白底、大衬线标题、细线、斜体图注 |
-| D | 瑞士网格 `swiss` | 粗黑体、一块色面、灰度照片、超大数字 |
+下面这些规矩来自真实的课堂演讲准备过程：老师的结构要求、同学和讲者被打回来的反馈、做 PPT 时踩过的坑。它们都写进了技能的工作流程和检查里，**不用每次再交代一遍**。
 
-每种风格有 4 套配色（green / ocean / clay / plum），每类页面有 4 种版式。完整样张见 [docs/gallery](docs/gallery)。
+**分工和资料**
+- 每位讲者一个不重复的角度，全组围绕同一个问题。
+- 只用近几年的来源（尽量 5 年内），每条来源标出年份。
+- 每个数字、引语、日期都打开原文核对；查不到的就不写，**绝不编造**。
+
+**讲稿**
+- 用词简单、句子短；不向观众提问、不搞互动。
+- 每人一句口号、一个自己的新想法。
+- 按老师常用的结构写：背景与问题 → 方案与好处（"That brings me to…"）→ 挑战（"It is important to note…" / "Critics argue…" 加回应 / 最大障碍）→ 结论（"…its ultimate success will depend on…"）。
+- 按 145 词/分 计时，2–3 分钟约 400 词；超时只提醒，**不擅自删内容**。
+
+**APA 7**
+- 正文引用用正体；括号里用 "&"，句子里用 "and"；三位及以上作者用 "et al."。
+- 参考文献按首字母排序、悬挂缩进；期刊名和卷号、报告 / 网页 / 新闻稿的标题用斜体。
+
+**PPT**
+- 设计师水准，用真实照片，**照片一律彩色**（黑白照片投影出来发灰，不适合演讲）。
+- 幻灯片只放关键词、数字和图片，**不放讲稿原句**。
+- 每页角标写讲者名字；页序最后是 References → Thank you。
+- 多人演讲：**同一风格，每人版式不同**。给同一个人做下一组演讲时换一种风格。
+- 标题和标签的字号**不小于**它下面的内容；文字不重叠、不溢出（自动检查，再渲染出图逐页复查）。
+
+**Word**
+- 每人一份：左栏提示卡，右栏英文讲稿，每段下附中文意思，还有发音和可能被问的问题。
+- 全组再出一份总结。
+
+**隐私**
+- 页面上没有任何水印、工具名或链接，详见下面「隐私」。
+
+## 14 种风格
+
+| | 风格 | 样子 | 配色可换 |
+|---|---|---|---|
+| F | 报纸 `broadsheet` | 报头、双线、衬线大标题、数据侧栏（默认） | ✓ |
+| B | 实验台卡片 `lab` | 六边形网格、圆角白卡片、培养皿式数字 | ✓ |
+| C | 杂志 `editorial` | 暖白底、大衬线标题、细线、斜体图注 | ✓ |
+| D | 瑞士网格 `swiss` | 粗黑体、一块色面、超大数字 | ✓ |
+| E | 蓝图 `blueprint` | 深蓝网格纸、白色线稿、青色打字机标注 | |
+| G | 孔版印刷 `riso` | 粉 + 蓝双色错版、偏移色块、圆形贴纸 | |
+| H | 便当格 `bento` | 大小不一的圆角格子，一格一个要点 | ✓ |
+| I | 美术馆 `gallery` | 照片装框挂在暖白墙上、展签、大量留白 | ✓ |
+| J | 电影感 `cinema` | 深色画面、上下黑边、琥珀色点缀、字幕式口号 | ✓ |
+| K | 柔光玻璃 `glass` | 柔和渐变底、磨砂玻璃卡片、大圆角照片 | ✓ |
+| L | 漫画波普 `comic` | 粗黑描边、硬投影、对话气泡、网点（活泼） | |
+| M | 包豪斯 `bauhaus` | 红黄蓝圆 / 方 / 三角，数字放在几何形里 | |
+| N | 和纸极简 `zen` | 和纸纹理、朱红印章、竖排标签、细线留白 | |
+| O | 数据年报 `report` | 藏青 + 金线、衬线大数字、圆点图 | |
+
+「配色可换」的风格有 4 套配色（green / ocean / clay / plum），其余风格的颜色是固定的。每类页面有 4 种版式。跟 Claude / Codex 说「用 E 风格」或「用蓝图风格」就行。完整样张见 [docs/gallery](docs/gallery)。
 
 ## 安装
 
-**方法一：Claude Code 插件市场**
+先装 [Node.js](https://nodejs.org) 18 以上。
+
+### Claude Code
+
+**方法一：插件市场**
 
 ```
 /plugin marketplace add 56107263/cet-presentation-ppt-skill
 /plugin install cet-presentation-ppt-skill@cet-presentation-ppt-skill
 ```
 
-**方法二：手动**：把 `skills/cet-presentation-ppt` 文件夹复制到 `~/.claude/skills/`。
+**方法二：手动**：把仓库里的 `skills/cet-presentation-ppt` 文件夹复制到 `~/.claude/skills/`。
 
-然后装一次依赖（需要 [Node.js](https://nodejs.org) 18 以上）：
+### Codex
+
+**方法一：让 Codex 自己装**。在 Codex 里输入：
+
+```
+$skill-installer 安装 https://github.com/56107263/cet-presentation-ppt-skill/tree/main/skills/cet-presentation-ppt
+```
+
+Codex 会请求联网权限，同意即可。装好后**重启 Codex**。
+
+**方法二：手动**：把 `skills/cet-presentation-ppt` 文件夹复制到 `~/.codex/skills/`（新版 Codex 也认 `~/.agents/skills/`），然后重启 Codex。
+
+Windows（PowerShell）：
+
+```powershell
+git clone https://github.com/56107263/cet-presentation-ppt-skill; Copy-Item -Recurse cet-presentation-ppt-skill\skills\cet-presentation-ppt "$HOME\.codex\skills\"
+```
+
+macOS：
+
+```bash
+git clone https://github.com/56107263/cet-presentation-ppt-skill && cp -R cet-presentation-ppt-skill/skills/cet-presentation-ppt ~/.codex/skills/
+```
+
+### 装一次依赖（两边都一样）
 
 ```
 cd <skill 文件夹>/engine
@@ -42,39 +114,45 @@ npm install
 node bin/cetppt.js doctor
 ```
 
-想看渲染预览（PNG），还需要 [LibreOffice](https://www.libreoffice.org) 和 `pip install pypdfium2 pillow`。只生成 PPT 和 Word 不需要它们。
+第一次用时 Claude / Codex 也会自己跑这一步。
 
-**Windows 和 macOS 都能用。** 用到的字体（Georgia、Arial、Cambria、Calibri 等）两边都有。
+**预览图直接用微软 PowerPoint 和 Word 渲染**：电脑上装了 Office 就行，不用再装别的。只生成 PPT 和 Word 连 Office 都不需要。**Windows 和 macOS 都能用**，用到的字体（Georgia、Arial、Cambria、Calibri 等）两边都有。
 
 ## 怎么用
 
-直接跟 Claude 说，比如：
+### 在 Claude Code 里
+
+直接说，比如：
 
 > 我们 3 个人做一个小组演讲，题目是 "Should cities ban cars from the centre?"，每人 2–3 分钟。帮我们分工、找资料、写讲稿、做 PPT。
 
-Claude 会：
-1. 问清题目原文和人数。
+### 在 Codex 里
+
+一样直接说，Codex 会自动用上这个技能。想明确指定，就在开头加 `$cet-presentation-ppt`：
+
+> $cet-presentation-ppt 我们 3 个人做小组演讲，题目是 "Should cities ban cars from the centre?"，每人 2–3 分钟，用 K 柔光玻璃风格。
+
+Codex 默认在沙盒里运行。**装依赖、下载照片、查资料要联网，渲染预览要打开 PowerPoint / Word**，Codex 请求权限时点同意即可。
+
+### 它会做什么
+
+1. 问清题目原文、人数和每人时长。
 2. 给每人分一个不重复的角度。
 3. 查最近几年的资料并逐条核对。
-4. 写 `content.js`。
+4. 写 `content.js`（全部内容都在这一个文件里）。
 5. 生成 PPT 和 Word。
-6. 渲染出来反复检查，直到没有问题。
+6. 用 PowerPoint 渲染出图，逐页检查，有问题就改，直到没有问题。
 
 也可以自己用命令行：
 
 ```
 node bin/cetppt.js new my-talk          # 新建（带注释的模板）
 node bin/cetppt.js all my-talk          # 生成 PPT + Word + 检查
-node bin/cetppt.js render my-talk       # 预览图
+node bin/cetppt.js render my-talk       # 预览图（PowerPoint / Word）
+node bin/cetppt.js build my-talk --style zen   # 换风格
 ```
 
-完整示例在 [examples/four-day-week](examples/four-day-week)（虚构讲者 Alex，6 条真实来源）。
-
-## 演讲结构（默认）
-
-背景与问题 → 方案（"That brings me to…"）→ 好处与证据 → 挑战（"It is important to note…" / "Critics argue…" + 回应 / 最大障碍）→ 结论（"…its ultimate success will depend on…"）→ References → Thank you。
-
-讲稿规则：用词简单，不和观众互动，每人一句口号、一个自己的新想法。时长约 145 词/分。
+完整示例在仓库的 [examples/four-day-week](examples/four-day-week)（虚构讲者 Alex，6 条真实来源）。技能文件夹里也带了同一份内容（`references/example-content.js`，不含照片），所以 Codex 装好后同样能参考。
 
 ## 学术诚信
 

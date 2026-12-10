@@ -3,7 +3,7 @@
 module.exports = {
   topic: "The four-day work week",
   question: "Should Australia move to a four-day work week?",
-  style: "broadsheet", // broadsheet | lab | editorial | swiss   (or F | B | C | D)
+  style: "broadsheet", // one of 14 styles, by name or letter: broadsheet F, lab B, editorial C, swiss D, blueprint E, riso G, bento H, gallery I, cinema J, glass K, comic L, bauhaus M, zen N, report O
   palette: "green", // green | ocean | clay | plum
   wpm: 145,
 

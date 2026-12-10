@@ -97,3 +97,4 @@ module.exports = (P) => {
   };
   return T;
 };
+module.exports.letter = "c";

@@ -1,59 +1,55 @@
 #!/usr/bin/env node
-// Builds the example talk in every style × layout, renders them, and writes:
+// Builds the example talk in every style × layout, renders them with PowerPoint, and writes:
 //   docs/gallery/<style>.jpg          the full deck (7 slides) for that style, one layout each
-//   docs/gallery/overview.jpg         the four covers side by side
+//   docs/gallery/overview.jpg         every style's cover, side by side
 //   examples/four-day-week/out/review-<style>.png   all 4 layouts × 7 slides (for checking, not committed)
-// Needs LibreOffice + Python (pypdfium2, Pillow).  Usage: node scripts/make-gallery.js [--styles broadsheet,lab]
+// Needs Microsoft PowerPoint (Windows or macOS).
+// Usage: node scripts/make-gallery.js [--styles broadsheet,lab] [--review-only]
 "use strict";
 const { execFileSync } = require("child_process");
 const fs = require("fs");
 const path = require("path");
 
 const ROOT = path.join(__dirname, "..");
-const CLI = path.join(ROOT, "skills", "cet-presentation-ppt", "engine", "bin", "cetppt.js");
+const ENGINE = path.join(ROOT, "skills", "cet-presentation-ppt", "engine");
+const CLI = path.join(ENGINE, "bin", "cetppt.js");
+const sharp = require(path.join(ENGINE, "node_modules", "sharp"));
+const { deckPreview } = require(path.join(ENGINE, "src", "render"));
+const { BUILTIN } = require(path.join(ENGINE, "src", "themes"));
 const EX = path.join(ROOT, "examples", "four-day-week");
 const OUT = path.join(EX, "out");
 const GAL = path.join(ROOT, "docs", "gallery");
-const arg = process.argv.indexOf("--styles");
-const STYLES = arg > 0 ? process.argv[arg + 1].split(",") : ["broadsheet", "lab", "editorial", "swiss"];
-const PY = process.platform === "win32" ? "python" : "python3";
+const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : null; };
+const PUBLIC = BUILTIN; // only the styles that ship with the skill
+const styles = arg("--styles") ? arg("--styles").split(",") : PUBLIC;
+const reviewOnly = process.argv.includes("--review-only");
 
-fs.mkdirSync(GAL, { recursive: true });
-fs.rmSync(OUT, { recursive: true, force: true });
-STYLES.forEach((s, si) => {
-  for (let l = 0; l < 4; l++) {
-    const r = execFileSync("node", [CLI, "build", EX, "--style", s, "--layout", String(l), "--suffix", `-${s}-L${l}`], { encoding: "utf8" });
-    const warn = r.split("\n").filter((x) => x.trim().startsWith("- "));
-    if (warn.length) console.log(`${s} L${l}:\n${warn.join("\n")}`);
+const grid = async (files, cols, tw, pad, bg, out, q) => {
+  const m = await sharp(files[0]).metadata(), th = Math.round(tw * m.height / m.width), rows = Math.ceil(files.length / cols), comp = [];
+  for (let i = 0; i < files.length; i++) comp.push({ input: await sharp(files[i]).resize(tw, th).toBuffer(), left: pad + (i % cols) * (tw + pad), top: pad + Math.floor(i / cols) * (th + pad) });
+  const img = sharp({ create: { width: cols * (tw + pad) + pad, height: rows * (th + pad) + pad, channels: 3, background: bg } }).composite(comp);
+  await (q ? img.jpeg({ quality: q, progressive: true }) : img.png()).toFile(out);
+};
+
+(async () => {
+  fs.mkdirSync(GAL, { recursive: true });
+  fs.mkdirSync(OUT, { recursive: true });
+  const covers = [];
+  for (const [si, s] of styles.entries()) {
+    const rows = [];
+    for (let l = 0; l < 4; l++) {
+      const suffix = `-${s}-L${l}`;
+      const r = execFileSync("node", [CLI, "build", EX, "--style", s, "--layout", String(l), "--suffix", suffix], { encoding: "utf8" });
+      const warn = r.split("\n").filter((x) => x.trim().startsWith("- "));
+      if (warn.length) console.log(`${s} L${l}:\n${warn.join("\n")}`);
+      rows.push((await deckPreview(path.join(OUT, `Alex${suffix}.pptx`))).files);
+    }
+    await grid(rows.flat(), 7, 420, 8, "#DDDDDD", path.join(OUT, `review-${s}.png`));
+    console.log(`✓ review-${s}.png`);
+    if (reviewOnly) continue;
+    const deck = rows[PUBLIC.indexOf(s) % 4] || rows[si % 4];
+    await grid(deck, 3, 640, 18, "#EDEDED", path.join(GAL, `${s}.jpg`), 82);
+    covers.push(deck[0]);
   }
-});
-execFileSync("node", [CLI, "render", EX], { stdio: "inherit" });
-
-const py = `
-import sys, os, glob
-from PIL import Image
-out, gal, styles = sys.argv[1], sys.argv[2], sys.argv[3].split(",")
-def slides(name): return [Image.open(f) for f in sorted(glob.glob(os.path.join(out, "preview", name, "slide-*.png")))]
-covers = []
-for si, s in enumerate(styles):
-    rows = [slides(f"Alex-{s}-L{l}") for l in range(4)]
-    tw = 420; th = int(tw * rows[0][0].height / rows[0][0].width)
-    m = Image.new("RGB", (7 * (tw + 8) + 8, 4 * (th + 8) + 8), "#DDDDDD")
-    for r, row in enumerate(rows):
-        for c, im in enumerate(row): m.paste(im.resize((tw, th), Image.LANCZOS), (8 + c * (tw + 8), 8 + r * (th + 8)))
-    m.save(os.path.join(out, f"review-{s}.png"))
-    deck = rows[si % 4]
-    tw = 640; th = int(tw * deck[0].height / deck[0].width); pad = 18
-    g = Image.new("RGB", (3 * (tw + pad) + pad, 3 * (th + pad) + pad), "#EDEDED")
-    for i, im in enumerate(deck): g.paste(im.resize((tw, th), Image.LANCZOS), (pad + (i % 3) * (tw + pad), pad + (i // 3) * (th + pad)))
-    g.save(os.path.join(gal, f"{s}.jpg"), quality=84, optimize=True, progressive=True)
-    covers.append(deck[0])
-tw = 900; th = int(tw * covers[0].height / covers[0].width); pad = 20
-o = Image.new("RGB", (2 * (tw + pad) + pad, ((len(covers) + 1) // 2) * (th + pad) + pad), "#EDEDED")
-for i, im in enumerate(covers): o.paste(im.resize((tw, th), Image.LANCZOS), (pad + (i % 2) * (tw + pad), pad + (i // 2) * (th + pad)))
-o.save(os.path.join(gal, "overview.jpg"), quality=86, optimize=True, progressive=True)
-print("gallery written")
-`;
-const tmp = path.join(require("os").tmpdir(), "cetppt-gallery.py");
-fs.writeFileSync(tmp, py);
-execFileSync(PY, ["-I", tmp, OUT, GAL, STYLES.join(",")], { stdio: "inherit" });
+  if (!reviewOnly && covers.length) { await grid(covers, covers.length > 8 ? 3 : 2, covers.length > 8 ? 700 : 900, 20, "#EDEDED", path.join(GAL, "overview.jpg"), 84); console.log("✓ gallery written"); }
+})().catch((e) => { console.error(e.message); process.exit(1); });

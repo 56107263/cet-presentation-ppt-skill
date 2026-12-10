@@ -1,6 +1,6 @@
 # content.js field guide
 
-Start from `cetppt new <folder>` (it copies `templates/content.template.js`). A complete, real example is in `examples/four-day-week/content.js` in the repository.
+Start from `cetppt new <folder>` (it copies `templates/content.template.js`). A complete, real example (one presenter, six real sources) is `references/example-content.js`; the repository's `examples/four-day-week` has the same file with its photos.
 
 ## Group fields
 
@@ -8,7 +8,7 @@ Start from `cetppt new <folder>` (it copies `templates/content.template.js`). A 
 |---|---|---|
 | `topic` | Short topic; used in footers, the Broadsheet masthead and file names | required |
 | `question` | The one question the whole group answers | — |
-| `style` | `broadsheet` (F) · `lab` (B) · `editorial` (C) · `swiss` (D) | `broadsheet` |
+| `style` | `broadsheet` (F) · `lab` (B) · `editorial` (C) · `swiss` (D) · `blueprint` (E) · `riso` (G) · `bento` (H) · `gallery` (I) · `cinema` (J) · `glass` (K) · `comic` (L) · `bauhaus` (M) · `zen` (N) · `report` (O). A letter or Chinese name works too. | `broadsheet` |
 | `palette` | `green` · `ocean` · `clay` · `plum`, or `{accent, deep, soft, accent2}` hex colours | `green` |
 | `wpm`, `minutes` | Timing check | `145`, `[2, 3]` |
 | `mode` | `each` = one deck per presenter; `one` = one shared deck | `each` |

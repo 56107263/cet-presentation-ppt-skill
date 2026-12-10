@@ -4,8 +4,9 @@
 module.exports = {
   topic: "<topic, e.g. The four-day work week>",
   question: "<the group question, e.g. Should Australia move to a four-day work week?>",
-  style: "broadsheet", // broadsheet (F) | lab (B) | editorial (C) | swiss (D) — one style per group
-  palette: "green", // green | ocean | clay | plum
+  style: "broadsheet", // one style per group, by name or letter: broadsheet F, lab B, editorial C, swiss D, blueprint E, riso G,
+  //   bento H, gallery I, cinema J, glass K, comic L, bauhaus M, zen N, report O (pictures: docs/gallery in the repository)
+  palette: "green", // green | ocean | clay | plum (blueprint, riso, comic, bauhaus, zen and report keep their own colours)
   wpm: 145, // speaking speed used for timing
   minutes: [2, 3], // target length per presenter
   mode: "each", // each = one deck per presenter (layouts differ automatically) | one = one shared deck

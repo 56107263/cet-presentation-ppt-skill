@@ -1,0 +1,7 @@
+# Codex app settings for this skill (Claude Code ignores this file).
+interface:
+  display_name: "CET Presentation PPT"
+  short_description: "English class presentations: designed decks, scripts, cue cards and APA 7 references"
+  default_prompt: "Use $cet-presentation-ppt to make our group presentation: ask me for the task wording, the presenters and the time first."
+policy:
+  allow_implicit_invocation: true

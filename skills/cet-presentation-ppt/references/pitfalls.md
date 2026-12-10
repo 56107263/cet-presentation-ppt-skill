@@ -7,7 +7,7 @@
 | `! text may not fit` | Shorten that text in `content.js` (see the length guide in `content.md`). Don't fight it with smaller fonts. |
 | A big number wraps or shrinks a lot | Keep `big` to about 10 characters: "2.4 million", ">90%", "3 days off". |
 | A slide is full of sentences | Move the sentences to the script. The slide keeps the key words and numbers. |
-| PowerPoint and LibreOffice wrap slightly differently | Leave a little room. Line breaks are predicted with real font widths (`engine/src/metrics.json`), but each app renders a little differently. Check in the app you will present with. |
+| PowerPoint, Keynote and WPS wrap slightly differently | Leave a little room. Line breaks are predicted with real font widths (`engine/src/metrics.json`), but each app renders a little differently. Check in the app you will present with. |
 | A Chinese character appears on a slide | Slides are English only. Chinese goes in `zh`, which appears only in the Word file. |
 
 ## Sources and citations
@@ -32,8 +32,8 @@
 
 | Problem | Fix |
 |---|---|
-| `LibreOffice not found` | Install LibreOffice, or set `SOFFICE` to the full path of `soffice` (macOS: `/Applications/LibreOffice.app/Contents/MacOS/soffice`). Only previews need it. |
-| `render` hangs | Close any LibreOffice windows that are open (the engine uses its own profile, so this is rare), or run it again. |
+| `Microsoft PowerPoint not found` / `Word not found` | Previews use Office. Install Microsoft Office, or skip `render` and open the `.pptx` / `.docx` yourself. On a Mac, the first `render` may ask to allow access to the folder or to control PowerPoint: allow it once. |
+| `render` hangs | A dialog may be waiting inside PowerPoint or Word (for example a sign-in or file-access prompt). Switch to Office, close the dialog, and run it again. Your own open files are left alone. |
 | `sharp` fails to install on a Mac with Apple silicon | Use Node 18+ with the arm64 build, then `npm install` again. |
 | Word shows the wrong Chinese font | The documents use Microsoft YaHei on Windows and PingFang SC on macOS. Word substitutes if a font is missing. |
 

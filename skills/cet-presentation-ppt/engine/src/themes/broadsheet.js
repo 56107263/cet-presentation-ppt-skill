@@ -1,5 +1,5 @@
 "use strict";
-// F · Broadsheet (报纸): newsprint, masthead with double rules, serif headlines, black-and-white
+// F · Broadsheet (报纸): newsprint, masthead with double rules, serif headlines, colour
 // photos with italic captions, column rules, boxed data sidebars.
 const base = require("./base");
 const tx = require("../textures");
@@ -19,7 +19,6 @@ module.exports = (P) => {
     c,
     fonts: { head: "Georgia", body: "Georgia", cite: "Arial", stat: "Georgia" },
     bodySize: 15,
-    photoMode: "gray",
 
     async bg(X) { X.slide.addImage({ data: await tx.grainBg(c.bg, 3.5), x: 0, y: 0, w: W, h: H }); },
 
@@ -37,7 +36,7 @@ module.exports = (P) => {
       if (!ref) return;
       X.used.push(ref.key);
       const capH = ref.caption && !o.noCaption ? 0.3 : 0;
-      X.slide.addImage({ data: await images.photo(X.proj, ref.key, b.w, b.h - capH, { pos: ref.pos, mode: "gray", contrast: 1.18, tint: "D6D2C8" }), x: b.x, y: b.y, w: b.w, h: b.h - capH });
+      X.slide.addImage({ data: await images.photo(X.proj, ref.key, b.w, b.h - capH, { pos: ref.pos, mod: { saturation: 0.92 }, tint: "D6D2C8" }), x: b.x, y: b.y, w: b.w, h: b.h - capH });
       if (capH) base.fit(X, ref.caption, { x: b.x, y: b.y + b.h - capH + 0.05, w: b.w, h: capH - 0.05 }, { font: "Georgia", size: 10, min: 8, italic: true, color: c.muted, quiet: true });
     },
 
@@ -102,3 +101,4 @@ module.exports = (P) => {
   };
   return T;
 };
+module.exports.letter = "f";

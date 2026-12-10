@@ -1,6 +1,6 @@
 ---
 name: cet-presentation-ppt
-description: Make English presentation decks (.pptx) and speaker Word files for student group presentations, such as English-language course talks, pair or group presentations, and 2–3 minute persuasive talks. It covers splitting the topic between presenters, researching recent sources and fact-checking them, writing the script in simple English with the Chinese meaning, APA 7 references, real photos with credits, and one designed deck per presenter that shares the group's style but uses a different layout. Use it when someone asks for a presentation, PPT, slides, a speech script, a cue card or 演讲/PPT/讲稿/提词卡 for a class presentation.
+description: Make English presentation decks (.pptx) and speaker Word files for student class talks: split the topic between presenters, research and fact-check recent sources, write a simple-English script with the Chinese meaning and a cue card, APA 7 references, real photos with credits, and one designed deck per presenter (shared style, different layout). Use for a presentation, PPT, slides, speech script or cue card (演讲, PPT, 讲稿, 提词卡).
 ---
 
 # CET Presentation PPT Skill
@@ -17,7 +17,9 @@ npm install
 node bin/cetppt.js doctor
 ```
 
-`doctor` reports what is missing. Building decks needs Node.js 18+ only. Previews also need LibreOffice and Python with `pypdfium2` + `pillow`. Works on Windows and macOS.
+`doctor` reports what is missing. Building decks and Word files needs Node.js 18+ only. Previews (`render`) use Microsoft PowerPoint and Word, which are already on most student laptops; nothing else to install. Works on Windows and macOS, in Claude Code and in Codex.
+
+**Sandboxed agents (Codex and similar):** `npm install`, `images search/get` (Wikimedia Commons) and source research need network access, and `render` starts PowerPoint / Word outside the sandbox. If a command is blocked, ask the user to approve it rather than working around it.
 
 Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
 
@@ -29,7 +31,7 @@ Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
 4. **Write `content.js`.** Run `cetppt new <talk-folder>` first. Fill in one person object per presenter: slide content, script, cues, Chinese meaning, pronunciation, Q&A, facts and references. Field guide: `references/content.md`. Talk structure and signpost phrases: `references/structure.md`. APA 7: `references/apa7.md`.
 5. **Photos.** Run `cetppt images search "<what>"` and pick freely licensed photos (CC0 / CC BY / CC BY-SA / public domain). Avoid photos where private people can be recognised. Then run `cetppt images get <talk-folder> <key> "File:…"`, which saves the photo, strips its metadata and records the credit. Credits print on the slides automatically.
 6. **Build and check.** Run `cetppt all <talk-folder>` to make the decks, the Word files and the checks. Fix every ✗ and read every ! (timing, citations without references, references never cited, old sources, APA slips, missing photos, text that may not fit).
-7. **Look at the slides.** Run `cetppt render <talk-folder>`, then open `out/preview/*/sheet.png` and each slide PNG. Look for text that overflows or overlaps, empty areas, wrong photos and repeated photos. Fix the content (usually by shortening text) and build again. **Repeat steps 6–7 until nothing is left to fix.**
+7. **Look at the slides.** Run `cetppt render <talk-folder>`, then open `out/preview/*/sheet.png` and each slide PNG (the Word files become PDFs next to them). Look for text that overflows or overlaps, empty areas, wrong photos and repeated photos. Fix the content (usually by shortening text) and build again. **Repeat steps 6–7 until nothing is left to fix.**
 8. **Deliver.** List the files in `<talk-folder>/out/`, each presenter's word count and time, and anything the user still has to check. If a script is longer than the target, report it; don't cut content unless the user asks.
 
 ## 2 · House rules
@@ -40,6 +42,7 @@ Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
 - **Timing:** 145 words per minute, so 2–3 minutes is about 290–435 words (aim for ≈ 400). `check` reports the time.
 - **Groups:** all presenters share one style and palette, and each presenter gets a different layout (presenter *i* gets layout *i* mod 4). If you make decks for another group for the same user, pick a different style from the last one.
 - **Labels are never smaller than the text they introduce.** The themes enforce this, so don't override it.
+- **Photos stay in colour.** No black-and-white or one-colour photos: they look dull on a projector. The style comes from layout, type and colour blocks.
 - **APA 7:**
   - Citations are upright text, with "&" inside brackets and "and" in a sentence.
   - Use "et al." for three or more authors.
@@ -53,25 +56,37 @@ Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
 | Command | What it does |
 |---|---|
 | `cetppt new <folder>` | Creates a talk folder with a commented `content.js`. |
-| `cetppt build <folder> [--only Name] [--style broadsheet\|lab\|editorial\|swiss] [--palette green\|ocean\|clay\|plum] [--layout 0-3]` | Builds the `.pptx` deck(s) into `out/`. |
+| `cetppt build <folder> [--only Name] [--style <name or letter>] [--palette green\|ocean\|clay\|plum] [--layout 0-3]` | Builds the `.pptx` deck(s) into `out/`. |
 | `cetppt docs <folder>` | Builds the Word files: a script + cue card for each presenter, plus a summary. |
 | `cetppt check <folder>` | Checks timing, citations ↔ references, APA, source years, photos and signposts. |
 | `cetppt all <folder>` | Runs build, docs and check. |
-| `cetppt render <folder\|file>` | Makes a PDF, PNGs per slide and `sheet.png` (needs LibreOffice and Python). |
+| `cetppt render <folder\|file>` | Slide PNGs, `sheet.png` and a PDF per deck (PowerPoint); a PDF per Word file (Word). |
 | `cetppt images search "<query>"` / `images get <folder> <key> "File:…"` | Finds and downloads Wikimedia Commons photos and records their credits. |
 | `cetppt scrub <folder\|file>` | Removes EXIF and author metadata. |
 | `cetppt doctor` | Checks the installation. |
 
 ## 4 · Styles
 
-Four styles, each in four palettes. See `references/styles.md`.
+Fourteen styles. Those marked with a palette take `--palette green|ocean|clay|plum`; the others have fixed colours. Pass `--style` the name or the letter. Pictures of every style: `docs/gallery` in the repository. Details: `references/styles.md`.
 
-| Letter | `style` | Look |
-|---|---|---|
-| F | `broadsheet` | Newspaper: masthead, double rules, black-and-white photos, serif headlines. |
-| B | `lab` | Lab cards: hexagon grid, rounded white cards, petri-dish numbers, pills. |
-| C | `editorial` | Magazine: warm white, large serif titles, hairlines, italic captions. |
-| D | `swiss` | Swiss grid: heavy sans serif, one colour field, grayscale photos, huge numbers. |
+| Letter | `style` | Look | Palette |
+|---|---|---|---|
+| F | `broadsheet` | Newspaper: masthead, double rules, serif headlines, data sidebars. Default. | ✓ |
+| B | `lab` | Lab cards: hexagon grid, rounded white cards, petri-dish numbers, pills. | ✓ |
+| C | `editorial` | Magazine: warm white, large serif titles, hairlines, italic captions. | ✓ |
+| D | `swiss` | Swiss grid: heavy sans serif, one colour field, huge numbers. | ✓ |
+| E | `blueprint` | Blueprint: navy grid paper, white line work, cyan typewriter labels. | |
+| G | `riso` | Risograph: pink + blue inks slightly off register, offset blocks, round stickers. | |
+| H | `bento` | Bento: rounded tiles of different sizes, one idea per tile. | ✓ |
+| I | `gallery` | Gallery: photos framed and hung on a warm wall, museum placards, lots of space. | ✓ |
+| J | `cinema` | Cinema: dark screen, letterbox bars, amber accents, subtitle-style slogans. | ✓ |
+| K | `glass` | Soft glass: pastel blur, frosted cards, big rounded photos. | ✓ |
+| L | `comic` | Pop comic: thick outlines, hard shadows, speech bubbles, halftone dots. Playful. | |
+| M | `bauhaus` | Bauhaus: red / blue / yellow circles, squares and triangles, numbers inside shapes. | |
+| N | `zen` | Zen: washi paper, vermilion seal, vertical label, hairlines, calm space. | |
+| O | `report` | Data report: navy + gold rules, big serif numbers, dot charts. | |
+
+Pick a style that suits the topic and the audience; for the next group of the same user, pick a different one.
 
 ## 5 · When something looks wrong
 

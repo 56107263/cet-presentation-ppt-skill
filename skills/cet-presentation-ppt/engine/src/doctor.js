@@ -1,6 +1,6 @@
 "use strict";
 // `cetppt doctor` — is everything needed installed?
-const { findSoffice, findPython } = require("./render");
+const { hasApp } = require("./render");
 
 function run() {
   const ok = (b, msg, fix) => console.log(`${b ? "✓" : "✗"} ${msg}${!b && fix ? `\n    → ${fix}` : ""}`);
@@ -11,10 +11,11 @@ function run() {
     try { require.resolve(m); v = true; } catch { v = false; }
     ok(v, `npm package ${m}`, "run  npm install  inside skills/cet-presentation-ppt/engine");
   }
-  const so = findSoffice();
-  ok(!!so, `LibreOffice ${so ? "(" + so + ")" : ""} — only needed for previews`, "install from https://www.libreoffice.org, or set SOFFICE=/path/to/soffice");
-  const py = findPython();
-  ok(!!py, `Python with pypdfium2 + Pillow — only needed for previews`, "pip install pypdfium2 pillow");
+  // Office is optional: without it everything still builds, only `render` previews are skipped
+  for (const app of ["PowerPoint", "Word"]) {
+    const has = hasApp(app), what = app === "PowerPoint" ? "slide images" : "PDFs of the Word files";
+    console.log(has ? `✓ Microsoft ${app} (previews: ${what})` : `! Microsoft ${app} not found — optional, only needed for previews (${what})\n    → install Microsoft Office, or open the .pptx / .docx files yourself`);
+  }
   console.log(`\nPlatform: ${process.platform}. Fonts used by the decks: Georgia, Arial, Arial Black (macOS + Windows); Cambria, Calibri, Consolas (Microsoft Office).`);
 }
 

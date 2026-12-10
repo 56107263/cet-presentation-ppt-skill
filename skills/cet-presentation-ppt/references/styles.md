@@ -1,15 +1,29 @@
 # Styles, palettes and layouts
 
-All four styles use the same content and the same 4 layout variants per slide type. Style changes the *look* (type, frames, cards, numbers); layout changes the *arrangement*. Pictures of every style: https://github.com/56107263/cet-presentation-ppt-skill/tree/main/docs/gallery
+All fourteen styles use the same content and the same 4 layout variants per slide type. Style changes the *look* (type, frames, cards, numbers); layout changes the *arrangement*. Pictures of every style: https://github.com/56107263/cet-presentation-ppt-skill/tree/main/docs/gallery
+
+Photos are always in colour (black-and-white photos look dull on a projector); each style only frames or lightly grades them.
 
 | | Style | Fonts | Photos | Feels like | Good for |
 |---|---|---|---|---|---|
-| **F** | `broadsheet` | Georgia + Arial small caps | black & white, italic captions | a quality newspaper front page | policy, society, economics, "news" topics |
+| **F** | `broadsheet` | Georgia + Arial small caps | plain edges, italic captions | a quality newspaper front page | policy, society, economics, "news" topics |
 | **B** | `lab` | Cambria + Calibri + Consolas | rounded corners with pill captions | a tidy lab bench with sample cards | science, health, technology, environment |
-| **C** | `editorial` | Georgia | full colour, plain edges, italic captions | a long-read magazine | culture, history, design, people |
-| **D** | `swiss` | Arial Black + Arial | grayscale | an International Typographic Style poster | data-heavy topics, business, bold statements |
+| **C** | `editorial` | Georgia | plain edges, italic captions | a long-read magazine | culture, history, design, people |
+| **D** | `swiss` | Arial Black + Arial | plain edges, caps captions | an International Typographic Style poster | data-heavy topics, business, bold statements |
+| **E** | `blueprint` | Arial + Courier New | corner ticks, "VIEW —" captions | an engineering drawing | engineering, cities, infrastructure, plans |
+| **G** | `riso` | Arial Black + Arial + Courier New | pink offset block behind | a two-colour risograph zine | youth, culture, creative and social topics |
+| **H** | `bento` | Trebuchet MS | rounded, dark caption pill | a product page made of tiles | technology, apps, lists of benefits |
+| **I** | `gallery` | Georgia + Arial | framed with a white mat and shadow | a museum wall | art, history, places, tourism |
+| **J** | `cinema` | Georgia + Arial | colour-graded on a dark screen | a film title sequence | stories, media, strong openings |
+| **K** | `glass` | Trebuchet MS | big rounded corners, glass caption chip | a modern app keynote | technology, health, future-looking topics |
+| **L** | `comic` | Arial Black + Arial | thick black frame, hard shadow | a pop comic page | lighter topics, younger audiences, food, lifestyle |
+| **M** | `bauhaus` | Arial Black + Arial | circles, or an offset colour block | a Bauhaus poster | design, architecture, bold arguments |
+| **N** | `zen` | Georgia + Arial | calm colour, italic captions | a quiet Japanese print | wellbeing, nature, culture, reflective talks |
+| **O** | `report` | Georgia + Arial | plain, small captions | an annual report | economics, data, policy, business |
 
-All fonts ship with Windows and macOS, or with Microsoft Office (Cambria, Calibri, Consolas). Keynote and LibreOffice substitute similar fonts if Office is missing.
+Palette: F B C D H I J K follow `--palette`; E G L M N O have fixed colours that are part of the look.
+
+All fonts ship with Windows and macOS, or with Microsoft Office (Cambria, Calibri, Consolas). Keynote substitutes similar fonts if Office is missing.
 
 ## Palettes
 

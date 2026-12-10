@@ -22,4 +22,4 @@ Photos were resized and re-encoded (metadata removed); no other changes.
 
 ## Optional tools used for previews (installed by the user, not stored here)
 
-- LibreOffice (MPL-2.0), pypdfium2 (Apache-2.0 / BSD-3-Clause), Pillow (MIT-CMU).
+- Microsoft PowerPoint and Word: the user's own copy renders preview images and PDFs through Office automation. Nothing from Office is bundled or redistributed.

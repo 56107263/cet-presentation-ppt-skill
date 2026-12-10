@@ -1,7 +1,7 @@
 "use strict";
 // Load a talk folder: content.js (or content.json) + img/raw/*.jpg + img/credits.json
 const { fs, path, readJson, wordCount } = require("./util");
-const { styleName } = require("./themes");
+const { styleName, STYLES } = require("./themes");
 
 function plainRef(r) { return (Array.isArray(r) ? r.join("") : String(r)).trim(); }
 const sortKey = (r) => plainRef(r).replace(/^[^A-Za-z0-9一-鿿]+/, "").toLowerCase();
@@ -37,7 +37,7 @@ function req(proj, obj, keys, where) {
 function normalise(proj) {
   const g = proj.content;
   g.style = g.style || "broadsheet";
-  if (!styleName(g.style)) proj.errors.push(`style "${g.style}" is not one of broadsheet, lab, editorial, swiss (or F/B/C/D)`);
+  if (!styleName(g.style)) proj.errors.push(`style "${g.style}" is not one of: ${Object.entries(STYLES).map(([k, m]) => m.letter ? `${k} (${m.letter.toUpperCase()})` : k).join(", ")}`);
   g.palette = g.palette || "green";
   g.wpm = g.wpm || 145;
   g.minutes = g.minutes || [2, 3];

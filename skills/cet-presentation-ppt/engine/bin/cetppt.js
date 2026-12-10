@@ -10,12 +10,14 @@ cetppt <command> [options]
   new <folder>                    create a talk folder with a content.js template
   build <folder> [opts]           make the .pptx deck(s) in <folder>/out
       --only <name>                 just one presenter
-      --style broadsheet|lab|editorial|swiss   --palette green|ocean|clay|plum
+      --style <name or letter>      broadsheet F · lab B · editorial C · swiss D · blueprint E · riso G
+                                    bento H · gallery I · cinema J · glass K · comic L · bauhaus M · zen N · report O
+      --palette green|ocean|clay|plum
       --layout 0-3                  force one layout variant (default: presenter i gets i % 4)
   docs <folder>                   make the Word files (script + cue card per presenter, summary)
   check <folder>                  word count / timing, citations vs references, years, photos, text fit
   all <folder>                    build + docs + check
-  render <folder|file.pptx>       PDF + PNG previews + contact sheet (needs LibreOffice and Python)
+  render <folder|file.pptx>       slide PNGs + sheet.png + PDFs (uses Microsoft PowerPoint / Word)
   images search "<query>" [--n 12]          find free photos on Wikimedia Commons
   images get <folder> <key> "<File:…>"      download one into img/raw/<key>.jpg and record its credit
   scrub <folder|file>             remove metadata (EXIF in photos; personal author fields in .pptx/.docx)
