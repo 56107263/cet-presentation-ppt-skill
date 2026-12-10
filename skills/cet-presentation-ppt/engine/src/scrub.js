@@ -4,10 +4,14 @@ const sharp = require("sharp");
 const JSZip = require("jszip");
 const { fs, path, stampCore } = require("./util");
 
+// Re-encode only images that carry metadata (EXIF/GPS, XMP, IPTC, PNG text), so clean photos never lose quality.
 async function scrubImage(f) {
   const buf = fs.readFileSync(f);
+  const m = await sharp(buf).metadata();
+  if (!m.exif && !m.xmp && !m.iptc && !(m.comments && m.comments.length)) return false;
   const out = /\.png$/i.test(f) ? await sharp(buf).png().toBuffer() : await sharp(buf).rotate().jpeg({ quality: 90, mozjpeg: true }).toBuffer(); // sharp drops metadata unless asked to keep it
   fs.writeFileSync(f, out);
+  return true;
 }
 
 async function scrubOffice(f) {
@@ -27,7 +31,7 @@ async function run(target) {
   fs.statSync(target).isDirectory() ? walk(target) : files.push(target);
   let n = 0;
   for (const f of files) {
-    if (/\.(jpe?g|png)$/i.test(f)) { await scrubImage(f); n++; }
+    if (/\.(jpe?g|png)$/i.test(f)) { if (await scrubImage(f)) n++; }
     else if (/\.(pptx|docx|xlsx)$/i.test(f) && !path.basename(f).startsWith("~$")) { await scrubOffice(f); n++; }
   }
   console.log(`✓ cleaned metadata in ${n} file(s)`);
