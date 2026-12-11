@@ -2,6 +2,8 @@
 
 English · [中文](README.md)
 
+> ***Better call Saul.***
+
 An open-source skill that works in **both Claude Code and Codex**. It takes a student's English class presentation from **splitting the topic → research and fact-checking → script → slides → cue card**, all in one workflow.
 
 - **One designed deck per presenter.** A group shares one style, but every presenter gets a different layout, so the decks look like a family rather than copies.
