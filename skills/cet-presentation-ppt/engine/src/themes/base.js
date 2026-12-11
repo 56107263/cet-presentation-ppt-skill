@@ -89,6 +89,7 @@ const base = {
   stat(X, b, s, o = {}) {
     const T = X.T, ink = o.ink || T.c.ink, acc = o.accent || T.c.accent, muted = o.muted || T.c.muted;
     if (b.w > b.h * 1.9) { // wide and short: number on the left, words on the right
+      if (b.h > 1.8) b = { ...b, y: b.y + (b.h - 1.8) / 2, h: 1.8 }; // keep the words together
       const nw = Math.min(b.w * 0.42, 2.6);
       fit(X, s.big, { x: b.x, y: b.y, w: nw, h: b.h }, { font: T.fonts.stat || T.fonts.head, size: o.bigSize || 54, min: 18, bold: true, color: acc, valign: "middle", maxLines: 1 });
       const tb = { x: b.x + nw + 0.2, y: b.y, w: b.w - nw - 0.2, h: b.h };

@@ -17,6 +17,7 @@ module.exports = {
       strategy: "<your solution in 3–6 words>",
       slogan: "<one short slogan, said at the end>",
       idea: "<one new idea of your own>",
+      // photos: ["<spare-key>", "<spare-key-2>"], // optional spares for empty photo spots (unnamed files in img/raw/ are used too)
 
       // Slide 1 · context & problem
       cover: {

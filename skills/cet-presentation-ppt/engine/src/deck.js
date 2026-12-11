@@ -2,7 +2,8 @@
 // Build .pptx decks: one per presenter (mode "each", default) or one shared deck (mode "one").
 const PptxGenJS = require("pptxgenjs");
 const JSZip = require("jszip");
-const { fs, path, ensureDir, slug, stampCore } = require("./util");
+const { fs, path, ensureDir, slug, stampCore, photoRef } = require("./util");
+const { sparePools } = require("./photos");
 const { makeTheme } = require("./themes");
 const LAYOUTS = require("./layouts");
 
@@ -47,11 +48,28 @@ async function addSlide(ctx, type, person, refs) {
     pptx, slide, T, proj, group, person, type, refs,
     n: ctx.n, total: ctx.total, label: T.SECTIONS[type], used: [],
     warn: (m) => proj.warn(`${person.name} · slide ${ctx.n} (${type}): ${m}`),
+    // the photo for a slot: the one content names, else the next unused spare (see photos.js), else null.
+    // A method (not an arrow) so the dry run below marks spares in its own copy of `taken`.
+    ph(r) {
+      const ref = photoRef(r);
+      if (ref && ref.key) return ref;
+      const s = (ctx.spare || []).find((x) => !this.taken.has(x.key));
+      if (!s) return null;
+      this.taken.add(s.key);
+      return s;
+    },
+    taken: ctx.taken || new Set(),
   };
   if (T.prepare) await T.prepare(X);
+  const variants = LAYOUTS[type], layout = variants[person.layout % variants.length];
+  // Dry run first: if any text would not fit, build the slide again without its optional photos
+  // (layouts ask for those with lean-aware ph()); the words always win over an extra picture.
+  let misfits = 0;
+  const dry = { ...X, slide: { addText() {}, addImage() {}, addShape() {}, addNotes() {} }, used: [], taken: new Set(X.taken), warn: () => { misfits += 1; }, warnPhoto: () => {} };
+  await layout(dry);
+  X.lean = misfits > 0;
   await T.bg(X);
-  const variants = LAYOUTS[type];
-  await variants[person.layout % variants.length](X);
+  await layout(X);
   await T.chrome(X);
   await T.credits(X);
   if (person.notes && person.notes[type]) slide.addNotes(person.notes[type]);
@@ -70,8 +88,13 @@ async function build(proj, o = {}) {
   if (g.mode === "one") {
     const T = makeTheme(o.style || g.style, o.palette || g.palette);
     const pptx = newPptx(g.topic);
-    const ctx = { pptx, T, proj, group: g, n: 0, total: people.length * 5 + 2 };
-    for (const p of people) for (const type of LAYOUTS.ORDER.slice(0, 5)) await addSlide(ctx, type, p, p.refs);
+    const ctx = { pptx, T, proj, group: g, n: 0, total: people.length * 5 + 2, taken: new Set() };
+    const pools = sparePools(proj, g.people);
+    for (const p of people) {
+      ctx.spare = pools[g.people.indexOf(p)] || [];
+      for (const type of LAYOUTS.ORDER.slice(0, 5)) await addSlide(ctx, type, p, p.refs);
+    }
+    ctx.spare = [];
     const host = { ...people[0], layout: 0, name: people.map((p) => p.name).join(", ") };
     await addSlide(ctx, "references", host, g.allRefs);
     await addSlide(ctx, "thanks", { ...host, slogan: g.slogan || "" }, g.allRefs);
@@ -79,10 +102,11 @@ async function build(proj, o = {}) {
     fs.writeFileSync(out, await postProcess(await pptx.write({ outputType: "nodebuffer" })));
     files.push(out);
   } else {
+    const pools = sparePools(proj, g.people);
     for (const p of people) {
       const T = makeTheme(o.style || p.style || g.style, o.palette || p.palette || g.palette);
       const pptx = newPptx(`${g.topic} — ${p.name}`);
-      const ctx = { pptx, T, proj, group: g, n: 0, total: LAYOUTS.ORDER.length };
+      const ctx = { pptx, T, proj, group: g, n: 0, total: LAYOUTS.ORDER.length, spare: pools[g.people.indexOf(p)] || [], taken: new Set() };
       const person = o.layout != null ? { ...p, layout: o.layout } : p;
       for (const type of LAYOUTS.ORDER) await addSlide(ctx, type, person, p.refs);
       const out = path.join(proj.outDir, `${slug(p.name)}${o.suffix || ""}.pptx`);

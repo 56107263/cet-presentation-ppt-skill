@@ -25,6 +25,8 @@
 |---|---|
 | A striped "photo: key" placeholder | The file `img/raw/<key>.jpg` is missing. Run `cetppt images get …` or add the file. |
 | The same photo appears twice on a slide | Give more photos in `cover.photos`, or use a layout that needs fewer. |
+| A slide has no photo, or `check` says "different photos — about 9…" | Download more photos into `img/raw/` (about 9 per presenter). Ones that no slide names fill the empty spots. |
+| An extra photo disappeared from a slide | The words did not fit next to it, so the engine left it out. Shorten the text to get it back. |
 | The important part is cropped away | Add a position: `["key", "caption", "top"]` (or `bottom`, `left`, `right`). |
 | A photo shows people's faces | Choose another photo. Places and objects are safer. |
 

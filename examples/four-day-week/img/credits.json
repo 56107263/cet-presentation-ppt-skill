@@ -38,5 +38,37 @@
     "license": "CC BY 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "desc": "Im Central Business District, Melbourne, Victoria, Australien."
+  },
+  "cubespace": {
+    "title": "File:CubeSpace.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:CubeSpace.jpg",
+    "artist": "Asa Wilson",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "desc": "Cubicles in a now-defunct co-working space in Portland, Oregon."
+  },
+  "flinders": {
+    "title": "File:Flinders Street Station Melbourne.Aust. (34672198760).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Flinders_Street_Station_Melbourne.Aust._(34672198760).jpg",
+    "artist": "Bernard Spragg. NZ from Christchurch, New Zealand",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "desc": "Flinders Street Railway Station Before Federation Square took the honours, Flinders Street Station was Melbourne’s favourite meeting place, hence the catchphrase ‘meet me under the clocks’. Flinders S"
+  },
+  "city-square": {
+    "title": "File:City Square, Melbourne Australia (4544243876).jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:City_Square,_Melbourne_Australia_(4544243876).jpg",
+    "artist": "Rexness",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "desc": "The City Square is a pedestrian plaza located in the Central Business District of Melbourne, Australia. The square is currently bounded by Swanston Street, Collins Street, Flinders Lane and the Westin"
+  },
+  "bondi": {
+    "title": "File:Bondi Beach in September 2023.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Bondi_Beach_in_September_2023.jpg",
+    "artist": "Luke McKernan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "desc": "Bondi Beach in September 2023"
   }
 }

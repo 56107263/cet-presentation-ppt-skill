@@ -34,6 +34,8 @@ Start from `cetppt new <folder>` (it copies `templates/content.template.js`). A 
 
 **Photos** are written as `"key"` or `["key", "caption", "position"]`. The file is `img/raw/<key>.jpg` and the credit comes from `img/credits.json`. For a photo the user took themselves, add `"<key>": { "own": true }` to `credits.json`: no credit line is printed for it. Position is `centre` (default), `top`, `bottom`, `left` or `right`, and sets which part survives the crop.
 
+Every slide except References has a photo spot, so plan about 9 different photos per presenter (cover 2, solution 1, one per evidence case, challenges 1, conclusion 1, thank you 1). A spot that `content.js` leaves empty takes a **spare**: first the presenter's own `photos: ["key", …]` list (next to `name`), then any photo in `img/raw/` that no slide names, shared out between presenters. A spare is used once only. When the words on a slide would not fit next to an extra photo, the engine leaves that photo out: the text always comes first.
+
 **Stats and cases** use `{ big: "31%", label: "what it means", note: "who / when", cite: "(ABS, 2025)" }`. Keep `big` short: one line, about 10 characters or fewer.
 
 ## Icons

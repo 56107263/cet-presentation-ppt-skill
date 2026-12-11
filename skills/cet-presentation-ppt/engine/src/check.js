@@ -3,6 +3,7 @@
 const { mmss, wordCount } = require("./util");
 const { plainRef } = require("./project");
 const { findPhoto } = require("./images");
+const { placedRefs, sparePools } = require("./photos");
 
 const DEFAULT_SIGNPOSTS = ["That brings me to", "It is important to note", "Critics argue", "ultimate success will depend on"];
 const acronym = (s) => s.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("");
@@ -51,6 +52,7 @@ function run(proj) {
   let ok = !proj.errors.length;
   const line = (sym, msg) => console.log(`${sym} ${msg}`);
   console.log(`\nCheck · ${g.topic}`);
+  const pools = sparePools(proj, g.people || []);
   for (const p of g.people || []) {
     console.log(`\n— ${p.name} —`);
     // timing
@@ -82,11 +84,16 @@ function run(proj) {
     // photos
     const keysUsed = new Set();
     const addPh = (x) => { if (!x) return; const k = typeof x === "string" ? x : Array.isArray(x) ? x[0] : x.key; if (k) keysUsed.add(k); };
-    (p.cover.photos || []).forEach(addPh); addPh(p.solution.photo); (p.evidence.cases || []).forEach((c) => addPh(c.photo)); addPh(p.challenges.photo); (p.conclusion.photos || []).forEach(addPh); ((p.thanks || {}).photos || []).forEach(addPh);
+    (p.cover.photos || []).forEach(addPh); addPh(p.solution.photo); (p.evidence.cases || []).forEach((c) => addPh(c.photo)); addPh(p.challenges.photo); (p.conclusion.photos || []).forEach(addPh); ((p.thanks || {}).photos || []).forEach(addPh); (p.photos || []).forEach(addPh);
     const noFile = [...keysUsed].filter((k) => !findPhoto(proj, k)), noCredit = [...keysUsed].filter((k) => findPhoto(proj, k) && !proj.credits[k]);
     if (noFile.length) line("!", `photos missing in img/raw/: ${noFile.join(", ")} (placeholders will show)`);
     if (noCredit.length) line("!", `photos without a credit in img/credits.json: ${noCredit.join(", ")}`);
     if (!noFile.length && !noCredit.length && keysUsed.size) line("✓", `${keysUsed.size} photos, all credited`);
+    // enough photos for a photo on every slide: cover 2, solution 1, one per evidence case, challenges 1, conclusion 1, thank you 1
+    const spare = (pools[g.people.indexOf(p)] || []).length, have = new Set(placedRefs(p).map((r) => r.key)).size + spare;
+    const want = 6 + Math.max(2, (p.evidence.cases || []).length);
+    if (have < want) line("!", `${have} different photos — about ${want} gives every slide its own photo (cover 2, solution 1, 1 per evidence case, challenges 1, conclusion 1, thank you 1). Download more into img/raw/: ones no slide names fill the empty photo spots.`);
+    else if (spare) line("✓", `${spare} spare photo${spare > 1 ? "s" : ""} in img/raw/ fill photo spots that content.js leaves empty`);
     // signposts, slogan, idea
     const script = (p.script || []).flatMap((s) => (s.paras || []).map((x) => (Array.isArray(x) ? x[0] : x))).join(" ");
     if (script) {

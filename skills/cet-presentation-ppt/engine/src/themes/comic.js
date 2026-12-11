@@ -28,7 +28,7 @@ module.exports = () => {
     ...base,
     name: "comic",
     c,
-    fonts: { head: "Arial Black", body: "Arial", cite: "Arial", stat: "Arial Black" },
+    fonts: { head: "Arial Black", body: "Arial", cite: "Arial", stat: "Arial Black", label: "Arial" },
     titleBold: false,
     bodySize: 15,
 

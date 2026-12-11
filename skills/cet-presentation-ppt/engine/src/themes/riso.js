@@ -20,7 +20,7 @@ module.exports = () => {
     ...base,
     name: "riso",
     c,
-    fonts: { head: "Arial Black", body: "Arial", cite: "Courier New", stat: "Arial Black" },
+    fonts: { head: "Arial Black", body: "Arial", cite: "Courier New", stat: "Arial Black", label: "Arial" },
     titleBold: false,
     bodySize: 15,
 

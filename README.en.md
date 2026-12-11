@@ -16,7 +16,7 @@ An open-source skill that works in **both Claude Code and Codex**. It takes a st
   - how recent the sources are
   - photo credits
   - text that may not fit
-- **Photos from Wikimedia Commons.** Author and licence are recorded automatically, and credits print at the bottom of each slide.
+- **Photos from Wikimedia Commons.** Author and licence are recorded automatically, and credits print at the bottom of each slide. **Every slide except References carries a photo.** Plan about 9 per presenter; photos you don't place yourself fill the empty photo spots, never twice.
 - **14 styles**, each with 4 layouts. Photos always stay in colour.
 
 ![Covers in the fourteen styles](docs/gallery/overview.jpg)

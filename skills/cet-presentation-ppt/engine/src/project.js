@@ -53,7 +53,7 @@ function normalise(proj) {
     p.solution = p.solution || {}; p.solution.points = p.solution.points || [];
     p.evidence = p.evidence || {}; p.evidence.cases = p.evidence.cases || [];
     p.challenges = p.challenges || {};
-    p.conclusion = p.conclusion || {}; p.conclusion.conditions = p.conclusion.conditions || []; p.conclusion.photos = p.conclusion.photos || p.cover.photos;
+    p.conclusion = p.conclusion || {}; p.conclusion.conditions = p.conclusion.conditions || []; p.conclusion.photos = p.conclusion.photos || []; // empty spots take spare photos (photos.js)
     p.refs = (p.refs || []).slice().sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
     p.script = p.script || [];
     p.words = p.script.reduce((n, s) => n + (s.paras || []).reduce((m, para) => m + wordCount(Array.isArray(para) ? para[0] : para), 0), 0);

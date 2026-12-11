@@ -108,6 +108,7 @@ async function contactSheet(files, out) {
 
 async function deckPreview(pptx, o = {}) {
   need("PowerPoint");
+  pptx = path.resolve(pptx); // Office automation on Windows rejects forward slashes
   const dir = path.join(path.dirname(pptx), "preview", path.basename(pptx).replace(/\.pptx$/i, ""));
   fs.rmSync(dir, { recursive: true, force: true });
   ensureDir(dir);
@@ -123,6 +124,7 @@ async function deckPreview(pptx, o = {}) {
 
 function docPdf(docx) {
   need("Word");
+  docx = path.resolve(docx);
   const pdf = docx.replace(/\.docx$/i, ".pdf");
   runScript("Word", WIN ? PS_WORD : AS_WORD, [docx, pdf]);
   return pdf;

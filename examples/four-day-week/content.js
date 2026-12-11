@@ -16,7 +16,7 @@ module.exports = {
 
       cover: {
         title: "Many Australians already work past their paid hours",
-        photos: [["sydney-cbd", "Sydney CBD"], ["office", "An open-plan office"]],
+        photos: [["sydney-cbd", "Sydney CBD"], ["flinders", "Flinders Street Station, Melbourne"]],
         stats: [
           { big: "31%", label: "usually work extra hours or overtime", note: "of employed people, August 2025", cite: "(ABS, 2025)" },
           { big: "30%", label: "have a flexible-hours agreement", note: "of employees, August 2025", cite: "(ABS, 2025)" },
@@ -34,7 +34,7 @@ module.exports = {
         ],
         pointsCite: "(Ahart, 2025; Fan et al., 2025)",
         highlight: { big: "141", label: "organisations in six countries tried it", cite: "(Fan et al., 2025)" },
-        photo: ["office", "Work redesign comes first"],
+        photo: ["cubespace", "Work redesign comes first"],
         diagram: { center: "Four-day week", items: [["calendar", "Four days"], ["coin", "Same pay"], ["office", "Redesigned work"], ["heart", "Better health"]] },
       },
 
@@ -43,7 +43,7 @@ module.exports = {
         lead: "Recent studies and policies, 2024–2025",
         cases: [
           { photo: "office", big: "2,896", label: "workers in the largest trial so far", note: "Less burnout and higher job satisfaction than 12 control companies.", cite: "(Fan et al., 2025)" },
-          { photo: "sydney-cbd", big: ">90%", label: "of trial companies kept the four-day week", note: "Most did not go back to five days.", cite: "(Ahart, 2025)" },
+          { photo: "city-square", big: ">90%", label: "of trial companies kept the four-day week", note: "Most did not go back to five days.", cite: "(Ahart, 2025)" },
           { photo: "tokyo-gov", big: "3 days off", label: "each week for Tokyo government staff", note: "An option since April 2025, partly to support families.", cite: "(Rudy, 2024)" },
         ],
       },
@@ -69,7 +69,7 @@ module.exports = {
         photos: [["parliament", "Parliament House, Canberra"]],
       },
 
-      thanks: { photos: [["parliament", "Parliament House, Canberra"], ["sydney-cbd", "Sydney"], ["tokyo-gov", "Tokyo"]] },
+      thanks: { photos: [["bondi", "Bondi Beach, Sydney"], ["flinders", "Melbourne"], ["tokyo-gov", "Tokyo"]] },
 
       // Script: one block per slide. paras = what you say (English). zh = Chinese meaning, one per para.
       // cue = short prompts for the cue card (left column of the Word file).
