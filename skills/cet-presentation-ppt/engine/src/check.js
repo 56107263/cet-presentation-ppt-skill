@@ -1,7 +1,7 @@
 "use strict";
 // Pre-flight checks: timing, citations ↔ references, APA details, source years, photos, signposts.
 const { mmss, wordCount } = require("./util");
-const { plainRef } = require("./project");
+const { plainRef, sortKey } = require("./project");
 const { findPhoto } = require("./images");
 const { placedRefs, sparePools } = require("./photos");
 
@@ -12,7 +12,7 @@ const norm = (s) => s.toLowerCase().replace(/[^a-z一-鿿]/g, "");
 // first author / group name + year of each reference
 function refKey(r) {
   const t = plainRef(r);
-  const m = t.match(/^(.*?)\s*\((\d{4}|n\.d\.)/);
+  const m = t.match(/^(.*?)\s*\((\d{4}[a-z]?|n\.d\.)/);
   if (!m) return null;
   const who = m[1].trim();
   const first = /^[^,]+,\s*[A-Z]\./.test(who) ? who.split(",")[0].trim() : who.replace(/\.$/, "").trim();
@@ -25,7 +25,11 @@ function citesIn(s) {
   String(s || "").replace(/\(([^()]*?(?:\d{4}|n\.d\.)[a-z]?)\)/g, (m, inner) => {
     for (const part of inner.split(/;\s*/)) {
       const mm = part.match(/^(?:e\.g\.,?\s*|see\s+)?(.*?),?\s*((?:\d{4}|n\.d\.)[a-z]?)$/);
-      if (mm && /[A-Za-z]/.test(mm[1])) out.push({ who: mm[1].trim(), year: mm[2], raw: part.trim(), paren: true });
+      if (!mm || !/[A-Za-z]/.test(mm[1])) continue;
+      let who = mm[1].trim(), m2;
+      const years = [mm[2]];
+      while ((m2 = who.match(/^(.*?),\s*((?:\d{4}|n\.d\.)[a-z]?)$/))) { years.unshift(m2[2]); who = m2[1].trim(); }
+      years.forEach((year) => out.push({ who, year, raw: part.trim(), paren: true }));
     }
     return m;
   });
@@ -35,9 +39,12 @@ function citesIn(s) {
 
 function matches(c, k) {
   if (String(c.year).slice(0, 4) !== String(k.year).slice(0, 4)) return false;
+  if (/[a-z]$/.test(c.year) && /[a-z]$/.test(k.year) && c.year !== k.year) return false; // 2026a ≠ 2026b
   let who = c.who.replace(/\[[^\]]*\]/g, "").replace(/\s+et al\.?$/, "").split(/\s*(?:&|\band\b|,)\s*/)[0].trim();
   const abbr = (c.who.match(/\[([^\]]+)\]/) || [])[1];
-  return norm(who) === norm(k.first) || who === k.acr || abbr === k.acr || (who.length <= 6 && who === k.acr);
+  // no author: APA puts the title first, and the citation uses its first words ("Kakadu Closures Labelled," 2026)
+  const short = norm(who).length >= 8 && norm(k.first).startsWith(norm(who));
+  return norm(who) === norm(k.first) || who === k.acr || abbr === k.acr || (who.length <= 6 && who === k.acr) || short;
 }
 
 function collectText(p) {
@@ -68,6 +75,9 @@ function run(proj) {
     for (const t of collectText(p)) for (const c of citesIn(t)) {
       const hit = keys.findIndex((k) => k && matches(c, k));
       if (hit < 0) missing.set(c.raw, true); else used.add(hit);
+      // a group author's own "and" (Department of Biodiversity, Conservation and Attractions) is part of its name
+      const group = hit >= 0 && / and |,/.test(keys[hit].first) && !/^[^,]+,\s*[A-Z]\./.test(keys[hit].text) && norm(c.who.replace(/\[[^\]]*\]/g, "")) === norm(keys[hit].first);
+      if (group) continue;
       if (c.paren && /\band\b/.test(c.who) && !/et al/.test(c.who)) line("!", `APA: use “&” inside brackets: (${c.raw})`);
       if (!c.paren && /&/.test(c.who)) line("!", `APA: use “and” in a sentence: ${c.raw}`);
       if ((c.who.match(/,/g) || []).length >= 1 && !/et al|\[/.test(c.who) && /,.*(&|and)/.test(c.who)) line("!", `APA: three or more authors → “et al.”: (${c.raw})`);
@@ -76,9 +86,9 @@ function run(proj) {
     else line("✓", "every citation has a reference");
     keys.forEach((k, i) => { if (k && !used.has(i)) line("!", `reference never cited: ${k.first} (${k.year})`); });
     // years
-    keys.forEach((k) => { if (k && (k.year === "n.d." || Number(k.year) < g.year - g.recentYears)) line("!", `old or undated source: ${k.first} (${k.year}) — find a more recent one if you can`); });
-    const sorted = [...p.refs].map(plainRef);
-    if (sorted.join("\n") !== [...sorted].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase())).join("\n")) line("!", "reference list is not in A→Z order");
+    keys.forEach((k) => { if (k && (k.year === "n.d." || parseInt(k.year, 10) < g.year - g.recentYears)) line("!", `old or undated source: ${k.first} (${k.year}) — find a more recent one if you can`); });
+    const sorted = [...p.refs].map(sortKey);
+    if (sorted.join("\n") !== [...sorted].sort((a, b) => a.localeCompare(b)).join("\n")) line("!", "reference list is not in A→Z order");
     // italics present in references
     p.refs.forEach((r) => { if (!Array.isArray(r) || r.length < 2 || !r[1]) line("!", `reference has no italic part ([roman, italic, roman]): ${plainRef(r).slice(0, 50)}…`); });
     // photos

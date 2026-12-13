@@ -11,12 +11,14 @@
 | group author, later | (ABS, 2025) | ABS (2025) |
 | two sources | (Ahart, 2025; Fan et al., 2025), with authors A→Z | — |
 | no date | (Author, n.d.) | Author (n.d.) |
+| same author, same year | (Parks Australia, 2026a, 2026b); in the list, `(2026a, June 1)` and `(2026b, June 25)`, a/b by title | Parks Australia (2026a) |
+| no author: title first | (Short Title, 2026) | *Short Title* (2026) |
 
-Citations are **upright** text. `check` warns about "and" inside brackets and "&" in a sentence.
+Citations are **upright** text. `check` warns about "and" inside brackets and "&" in a sentence; a group name's own "and" (Department of Biodiversity, Conservation and Attractions) is fine.
 
 ## Reference list
 
-- Title: **References**. Entries go **A→Z** by the first author's surname or the group name. The engine sorts them.
+- Title: **References**. Entries go **A→Z** by the first author's surname or the group name; for the same author, `(n.d.)` comes first, then the years in order. The engine sorts them.
 - **Hanging indent** of 0.5 inch. The engine adds it on the slide and in Word.
 - Each entry needs a URL or DOI, and the URL must open.
 - In `content.js`, every entry is `[normal text, italic part, normal text]`.

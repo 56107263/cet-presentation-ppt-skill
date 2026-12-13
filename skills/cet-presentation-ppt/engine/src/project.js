@@ -4,7 +4,8 @@ const { fs, path, readJson, wordCount } = require("./util");
 const { styleName, STYLES } = require("./themes");
 
 function plainRef(r) { return (Array.isArray(r) ? r.join("") : String(r)).trim(); }
-const sortKey = (r) => plainRef(r).replace(/^[^A-Za-z0-9一-鿿]+/, "").toLowerCase();
+// A→Z by author; for the same author, "(n.d.)" comes before dated works (APA 7), so it sorts as year 0000
+const sortKey = (r) => plainRef(r).replace(/^[^A-Za-z0-9一-鿿]+/, "").replace(/\(n\.d\./g, "(0000").toLowerCase();
 
 function load(dir) {
   dir = path.resolve(dir);
@@ -65,4 +66,4 @@ function normalise(proj) {
   g.allRefs = [...seen.values()].sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
 }
 
-module.exports = { load, plainRef };
+module.exports = { load, plainRef, sortKey };
