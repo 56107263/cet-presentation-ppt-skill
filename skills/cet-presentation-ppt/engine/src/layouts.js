@@ -322,7 +322,8 @@ const conclusion = [
   async (X) => { // thesis, tiles, slogan, idea (photo top right when there is one)
     const { T, person: p } = X, c = p.conclusion, cp = ph(X, at(c.photos, 0));
     await T.title(X, c.thesis, { x: 0.6, y: 0.95, w: cp ? 8.0 : 12, h: 1.4 }, { size: 30 });
-    if (cp) await T.photo(X, cp, { x: 9.0, y: 0.95, w: 3.7, h: 1.8 }, { noCaption: true });
+    // no new idea → the photo fills the right column instead of leaving a gap under it
+    if (cp) await T.photo(X, cp, { x: 9.0, y: 0.95, w: 3.7, h: p.idea ? 1.8 : 4.1 }, { noCaption: true });
     T.label(X, "It will work if…", { x: 0.6, y: 2.48, w: 6, h: 0.44 }, { size: 17 });
     await conditionTiles(X, { x: 0.6, y: 3.0, w: 8.0, h: 2.0 }, c.conditions);
     if (p.idea) await T.callout(X, { x: 9.0, y: 2.95, w: 3.7, h: 2.1 }, { kind: "idea", text: p.idea, head: "New idea" });
