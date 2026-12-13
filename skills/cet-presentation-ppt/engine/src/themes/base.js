@@ -10,6 +10,19 @@ const SECTIONS = { cover: "Context", solution: "Solution", evidence: "Benefits",
 const NAV = ["cover", "solution", "evidence", "challenges", "conclusion"];
 const shadow = (o = {}) => ({ type: "outer", color: "000000", opacity: o.opacity ?? 0.16, blur: o.blur ?? 6, offset: o.offset ?? 2, angle: 90 }); // fresh object every call
 
+// "(Author, 2025)", "(Author, n.d.)", "(A, 2026a, 2026b)" — kept upright inside italic text
+const CITE = /\([^()]*?(?:\d{4}|n\.d\.)[a-z]?\)/;
+function uprightCites(s) {
+  const runs = [];
+  const lines = s.split("\n");
+  lines.forEach((line, i) => {
+    const parts = line.split(/(\([^()]*?(?:\d{4}|n\.d\.)[a-z]?\))/).filter((t) => t !== "");
+    if (!parts.length) parts.push(" ");
+    parts.forEach((t, k) => runs.push({ text: t, options: { italic: !CITE.test(t), breakLine: k === parts.length - 1 && i < lines.length - 1 } }));
+  });
+  return runs;
+}
+
 // Text that shrinks until it fits its box. Returns the size used.
 function fit(X, str, box, o = {}) {
   const font = o.font || X.T.fonts.body;
@@ -19,9 +32,13 @@ function fit(X, str, box, o = {}) {
   if (!f.ok && !o.quiet) X.warn(`text may not fit, shorten it: "${plain(s).replace(/\s+/g, " ").slice(0, 60)}…"`);
   // display text (titles, slogans, big words): balance the lines so none ends with a lonely word
   if (typeof s === "string" && f.ok && (o.balance ?? f.pt >= 19)) s = balance(s, f.pt, o.measureW || box.w, font, { bold: o.bold, charSpacing: o.charSpacing }) || s;
+  // APA: citations stay upright, even inside italic text such as a quoted rebuttal
+  // (pptxgenjs only writes i="1", never i="0", so the box itself must not be italic)
+  let italic = !!o.italic;
+  if (italic && typeof s === "string" && CITE.test(s)) { s = uprightCites(s); italic = false; }
   X.slide.addText(s, {
     x: box.x, y: box.y, w: box.w, h: box.h, margin: 0, fontFace: font, fontSize: f.pt,
-    color: o.color || X.T.c.ink, bold: !!o.bold, italic: !!o.italic, align: o.align || "left", valign: o.valign || "top",
+    color: o.color || X.T.c.ink, bold: !!o.bold, italic, align: o.align || "left", valign: o.valign || "top",
     lineSpacingMultiple: o.ls || 1, charSpacing: o.charSpacing, rotate: o.rotate, objectName: o.name,
     paraSpaceAfter: o.paraAfter, fill: o.fill ? { color: o.fill } : undefined,
   });
