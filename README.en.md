@@ -19,6 +19,8 @@ An open-source skill that works in **both Claude Code and Codex**. It takes a st
 - **Photos from Wikimedia Commons.** Author and licence are recorded automatically, and credits print at the bottom of each slide. **Every slide except References carries a photo.** Plan about 9 per presenter; photos you don't place yourself fill the empty photo spots, never twice.
 - **14 styles**, each with 4 layouts. Photos always stay in colour.
 
+> **Note:** what it generates is a first draft. Check it, revise it and make it your own. The project is not responsible for your exams or grades; see the [Disclaimer](#disclaimer).
+
 ![Covers in the fourteen styles](docs/gallery/overview.jpg)
 
 ## Every rule below is built in
@@ -170,6 +172,13 @@ This tool helps you **prepare your own talk**; it is not a ghost-writing service
 - Check your course's and institution's rules on AI tools, and say that you used one where required.
 - Understand what you say and be ready to answer questions. That is what the Chinese meaning and the Q&A section are for.
 - Every fact must be traceable to a source. The tool helps you check, but you are responsible.
+
+## Disclaimer
+
+- This skill is a helper. It sets up the structure, finds sources and lays out the slides. The scripts, slides and Word files it produces are a **first draft**, not a model answer.
+- Topics, ideas, course requirements and marking standards differ from person to person. Rewrite the content in your own views and your own words, then polish and rehearse it.
+- AI makes mistakes. Facts, numbers, citations, reference formatting and photo captions can be wrong, and web pages change. Check every item yourself before you use it.
+- The project is provided "as is". The author and contributors are **not responsible for your exams, assignments, grades or any other academic outcome**, or for any loss caused by using what it generates. By using it, you accept that the final responsibility is yours.
 
 ## Privacy
 
