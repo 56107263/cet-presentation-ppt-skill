@@ -55,18 +55,23 @@ function collectText(p) {
   return bits;
 }
 
-// Photo ↔ script: a photo must show what the script says on its slide (the audience sees one thing and hears
-// another otherwise). A caption (or, without one, the file name) is matched against the words of the slide and
-// its script block.
-//   · a place the script names only on a LATER slide is flagged: the cover only counts its own slide, other
-//     slides also count the slides before them (a place already introduced may come back);
-//   · a place the script never names is flagged when that slide talks about another captioned place instead
-//     (Kangaroo Island in the script, Katherine Gorge in the photo);
-//   · a general photo on a general point (a city street for "many Australians") passes; thank-you photos too.
+// Photo ↔ script: a photo must show what the script says on its slide, or the audience sees one place while
+// hearing about another. A photo's caption (or, without one, its file name) is compared with the slide's words
+// and its script block. A photo is flagged when the slide talks about a specific place (a captioned place, or a
+// name such as "Juukan Gorge" or "Kangaroo Island") that the photo does not show, and the photo's own place is
+// not named on that slide (the cover counts only itself; later slides also count the slides before them, so a
+// place already introduced may come back). General slides with example photos pass ("protected areas in
+// Australia" with a Kangaroo Island park), and so do thank-you photos.
 const ORDER = ["cover", "solution", "evidence", "challenges", "conclusion"];
 const GENERIC = new Set(("national park parks island islands bay beach river reef gorge mount lake great north south east west northern " +
   "southern eastern western australia australian coast track conservation marine area view near from with photo").split(" "));
 const STATE = /^(NT|SA|WA|QLD|Qld|NSW|VIC|Vic|TAS|Tas|ACT|Australia|South Australia|Western Australia)$/;
+const GEO = "Gorges?|Islands?|Bay|Beach|River|Reef|Mountains?|Lake|Falls|Coast|Rocks?|Ranges?|Valley|Desert|Peninsula|Park|Forest|" +
+  "Cape|Harbou?r|Creek|Track|Wetlands|Strait|Heads?|Plateau|Canyon|Glacier|Volcano|Pound|Gardens?";
+const GEO_RE = new RegExp(`\\b(?:${GEO})\\b`);
+const BUILT_RE = /\b(House|Hall|Parliament|Station|Office|Museum|Library|University|Centre|Center|Street|St|Lane|Road|Square|Mall|CBD|Tower|Building|Hospital|School|Airport|Bridge)\b/;
+const NAME = "[A-Z][A-Za-zÀ-ÿ’'-]+";
+const PLACE_RE = new RegExp(`(?:${NAME}\\s+){1,3}(?:${GEO})\\b|\\b(?:Mount|Lake|Cape|Port)\\s+${NAME}`, "g");
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const SMALL = new Set(["of", "the", "and", "de", "la", "du", "on", "at"]);
 
@@ -84,17 +89,19 @@ function words(v) {
 const segments = (label) => label.split(/[,;·|()–—]/).map((x) => x.trim()).filter((x) => norm(x).length >= 4 && !STATE.test(x));
 const keyWords = (seg) => (seg.match(/[A-Za-zÀ-ÿ’'-]+/g) || []).filter((w) => w.length >= 4 && !GENERIC.has(w.toLowerCase()));
 const hasWord = (w, text, flags) => new RegExp(`(^|[^A-Za-z])${esc(w)}([^A-Za-z]|$)`, flags).test(text);
-// the photo's own label: whole segment, or one of its distinctive words (any case)
+// a label segment is named in a text: the whole segment, or one of its distinctive words (any case)
 const named = (seg, text) => norm(text).includes(norm(seg)) || keyWords(seg).some((w) => hasWord(w, text, "i"));
-// a captioned place: every word Capitalised ("Seal Bay", "Flinders Street Station"); matched case-sensitively
+// a captioned place: every word Capitalised ("Seal Bay", "Flinders Street Station")
 const isPlace = (seg) => (seg.match(/[A-Za-zÀ-ÿ’'-]+/g) || []).every((w) => SMALL.has(w) || /^[A-Z]/.test(w));
 const says = (place, text) => text.includes(place) || keyWords(place).some((w) => /^[A-Z]/.test(w) && hasWord(w, text, ""));
+const strip = (pl) => pl.replace(/^(?:The|At|In|On|From|To|Near|Like|Visit|Visiting|And|But|So)\s+/, "").trim();
 
 function photoScriptMismatches(p, credits) {
   const script = (s) => (p.script || []).filter((b) => b.slide === s || b.type === s)
     .flatMap((b) => (b.paras || []).map((x) => (Array.isArray(x) ? x[0] : x))).join(" ");
   const said = ORDER.map((s) => words(p[s]) + " " + script(s));
-  // every photo, with the words that sit next to it (an evidence case's own words, or the whole slide)
+  const all = said.join(" ");
+  // every photo, with the words next to it (an evidence case's own words, or the whole slide)
   const units = [];
   ORDER.forEach((s, i) => {
     const walk = (v, near) => {
@@ -109,7 +116,9 @@ function photoScriptMismatches(p, credits) {
     };
     walk(p[s], said[i]);
   });
-  const places = [...new Set(units.flatMap((u) => (u.r && u.r.caption ? segments(u.r.caption) : [])).filter(isPlace))];
+  const captioned = [...new Set(units.flatMap((u) => (u.r && u.r.caption ? segments(u.r.caption) : [])).filter(isPlace))];
+  const placesIn = (text) => [...new Set([...(text.match(PLACE_RE) || []).map(strip), ...captioned.filter((pl) => says(pl, text))])]
+    .filter((pl) => norm(pl).length >= 4 && !STATE.test(pl));
   const out = [];
   for (const { s, i, r, near } of units) {
     if (!r || !r.key) continue;
@@ -118,13 +127,16 @@ function photoScriptMismatches(p, credits) {
       .replace(/\(\d+\)/g, "").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
     const segs = segments(label);
     if (!segs.length) continue;
-    const before = s === "cover" ? said[0] : said.slice(0, i + 1).join(" ");
-    if (segs.some((x) => named(x, before))) continue;
-    const show = label + (fromFile ? " (file name)" : "");
+    // only photos of a place: a geographic name, a name the script uses somewhere, or a place-like caption that
+    // is not a building or street (Parliament House, a city centre, a station usually illustrate an idea)
+    const placeLike = segs.some(isPlace) && !BUILT_RE.test(label);
+    if (!GEO_RE.test(label) && !placeLike && !segs.some((x) => named(x, all))) continue;
+    if (segs.some((x) => named(x, s === "cover" ? said[0] : said.slice(0, i + 1).join(" ")))) continue;
+    const other = placesIn(near).find((pl) => !segs.some((x) => named(pl, x) || named(x, pl)));
+    if (!other) continue;
     const later = ORDER.slice(i + 1).find((_, j) => segs.some((x) => named(x, said[i + 1 + j])));
-    if (later) { out.push({ section: s, label: show, where: `the script first names it on the ${later} slide` }); continue; }
-    const other = places.find((pl) => !segs.some((x) => named(pl, x) || named(x, pl)) && says(pl, near));
-    if (other) out.push({ section: s, label: show, where: `this slide talks about ${other}, which the photo does not show` });
+    out.push({ section: s, label: label + (fromFile ? " (file name)" : ""),
+      where: `this slide talks about ${other}, which the photo does not show` + (later ? ` (the script reaches the photo's place on the ${later} slide)` : "") });
   }
   return out;
 }

@@ -29,8 +29,7 @@
 | An extra photo disappeared from a slide | The words did not fit next to it, so the engine left it out. Shorten the text to get it back. |
 | The important part is cropped away | Add a position: `["key", "caption", "top"]` (or `bottom`, `left`, `right`). |
 | A photo shows people's faces | Choose another photo. Places and objects are safer. |
-| `! … photo “…”: the script first names it on the … slide` | The photo shows a place before the speaker gets to it (for example a Katherine Gorge photo on the cover while the cover script is about Kangaroo Island). Move that photo to the slide that talks about the place, and give this slide a photo of what its script says. |
-| `! … photo “…”: this slide talks about X, which the photo does not show` | Swap in a photo of X, or a caption that names what the photo really shows if it does belong to this point. Never rewrite the script to fit a photo. |
+| `! … photo “…”: this slide talks about X, which the photo does not show` | The audience hears about X but sees another place (for example a Katherine Gorge photo on the cover while the cover script is about Kangaroo Island). Give this slide a photo of X. If the message adds "the script reaches the photo's place on the … slide", move that photo there. Never rewrite the script to fit a photo. |
 
 ## Tools
 
