@@ -32,6 +32,7 @@ Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
 5. **Photos.** Run `cetppt images search "<what>"` and pick freely licensed photos (CC0 / CC BY / CC BY-SA / public domain). Avoid photos where private people can be recognised. Then run `cetppt images get <talk-folder> <key> "File:…"`, which saves the photo, strips its metadata and records the credit. Credits print on the slides automatically. **Get about 9 different photos per presenter** so every slide carries one: cover 2, solution 1, one per evidence case, challenges 1, conclusion 1, thank you 1. Name them in `content.js`; photos in `img/raw/` that no slide names fill the empty photo spots by themselves, never twice. `check` warns when a presenter has too few.
 6. **Build and check.** Run `cetppt all <talk-folder>` to make the decks, the Word files and the checks. Fix every ✗ and read every ! (timing, citations without references, references never cited, old sources, APA slips, missing photos, text that may not fit).
 7. **Look at the slides.** Run `cetppt render <talk-folder>`, then open `out/preview/*/sheet.png` and each slide PNG (the Word files become PDFs next to them). Look for text that overflows or overlaps, empty areas, slides without a photo, wrong photos and repeated photos. Fix the content (usually by shortening text) and build again. **Repeat steps 6–7 until nothing is left to fix.**
+   - **Photo ↔ script re-check (every slide, every time a photo or a script changes).** Read the script for the slide, then look at its photos. Each photo must show the place or thing the speaker talks about on that slide. A correct caption does not fix a wrong photo: if the script is about Kangaroo Island, a Katherine Gorge photo on that slide is wrong, even when it is labelled "Katherine Gorge". A place may appear on the slide where the script first names it or on a later slide, never earlier: the cover shows only what the cover script talks about. Fix it by swapping the photo, never by changing the script to fit a photo. `check` flags photos that break this, but it only reads captions and file names, so look at every slide yourself as well, including photos with no caption.
 8. **Deliver.** List the files in `<talk-folder>/out/`, each presenter's word count and time, and anything the user still has to check. If a script is longer than the target, report it; don't cut content unless the user asks.
 
 ## 2 · House rules
@@ -42,6 +43,7 @@ Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
 - **Timing:** 145 words per minute, so 2–3 minutes is about 290–435 words (aim for ≈ 400). `check` reports the time.
 - **Groups:** all presenters share one style and palette, and each presenter gets a different layout (presenter *i* gets layout *i* mod 4). If you make decks for another group for the same user, pick a different style from the last one.
 - **Labels are never smaller than the text they introduce.** The themes enforce this, so don't override it.
+- **The slide and the script say the same thing.** What the audience sees (photos, captions, numbers, key words) is what the speaker is talking about on that slide. See the re-check in step 7.
 - **Photos stay in colour.** No black-and-white or one-colour photos: they look dull on a projector. The style comes from layout, type and colour blocks.
 - **APA 7:**
   - Citations are upright text, with "&" inside brackets and "and" in a sentence.
@@ -58,7 +60,7 @@ Below, `cetppt` means `node <this skill folder>/engine/bin/cetppt.js`.
 | `cetppt new <folder>` | Creates a talk folder with a commented `content.js`. |
 | `cetppt build <folder> [--only Name] [--style <name or letter>] [--palette green\|ocean\|clay\|plum] [--layout 0-3]` | Builds the `.pptx` deck(s) into `out/`. |
 | `cetppt docs <folder>` | Builds the Word files: a script + cue card for each presenter, plus a summary. |
-| `cetppt check <folder>` | Checks timing, citations ↔ references, APA, source years, photos and signposts. |
+| `cetppt check <folder>` | Checks timing, citations ↔ references, APA, source years, photos (credits, and whether each photo matches its slide's script) and signposts. |
 | `cetppt all <folder>` | Runs build, docs and check. |
 | `cetppt render <folder\|file>` | Slide PNGs, `sheet.png` and a PDF per deck (PowerPoint); a PDF per Word file (Word). |
 | `cetppt images search "<query>"` / `images get <folder> <key> "File:…"` | Finds and downloads Wikimedia Commons photos and records their credits. |

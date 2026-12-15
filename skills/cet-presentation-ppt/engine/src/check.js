@@ -1,6 +1,7 @@
 "use strict";
-// Pre-flight checks: timing, citations ↔ references, APA details, source years, photos, signposts.
-const { mmss, wordCount } = require("./util");
+// Pre-flight checks: timing, citations ↔ references, APA details, source years, photos (and whether each
+// photo matches what its slide's script talks about), signposts.
+const { mmss, wordCount, photoRef } = require("./util");
 const { plainRef, sortKey } = require("./project");
 const { findPhoto } = require("./images");
 const { placedRefs, sparePools } = require("./photos");
@@ -54,6 +55,80 @@ function collectText(p) {
   return bits;
 }
 
+// Photo ↔ script: a photo must show what the script says on its slide (the audience sees one thing and hears
+// another otherwise). A caption (or, without one, the file name) is matched against the words of the slide and
+// its script block.
+//   · a place the script names only on a LATER slide is flagged: the cover only counts its own slide, other
+//     slides also count the slides before them (a place already introduced may come back);
+//   · a place the script never names is flagged when that slide talks about another captioned place instead
+//     (Kangaroo Island in the script, Katherine Gorge in the photo);
+//   · a general photo on a general point (a city street for "many Australians") passes; thank-you photos too.
+const ORDER = ["cover", "solution", "evidence", "challenges", "conclusion"];
+const GENERIC = new Set(("national park parks island islands bay beach river reef gorge mount lake great north south east west northern " +
+  "southern eastern western australia australian coast track conservation marine area view near from with photo").split(" "));
+const STATE = /^(NT|SA|WA|QLD|Qld|NSW|VIC|Vic|TAS|Tas|ACT|Australia|South Australia|Western Australia)$/;
+const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const SMALL = new Set(["of", "the", "and", "de", "la", "du", "on", "at"]);
+
+function words(v) {
+  const bits = [];
+  const walk = (x, k) => {
+    if (x == null || k === "photo" || k === "photos") return;
+    if (typeof x === "string") bits.push(x);
+    else if (Array.isArray(x)) x.forEach((y) => walk(y));
+    else if (typeof x === "object") Object.entries(x).forEach(([kk, y]) => walk(y, kk));
+  };
+  walk(v);
+  return bits.join(" ");
+}
+const segments = (label) => label.split(/[,;·|()–—]/).map((x) => x.trim()).filter((x) => norm(x).length >= 4 && !STATE.test(x));
+const keyWords = (seg) => (seg.match(/[A-Za-zÀ-ÿ’'-]+/g) || []).filter((w) => w.length >= 4 && !GENERIC.has(w.toLowerCase()));
+const hasWord = (w, text, flags) => new RegExp(`(^|[^A-Za-z])${esc(w)}([^A-Za-z]|$)`, flags).test(text);
+// the photo's own label: whole segment, or one of its distinctive words (any case)
+const named = (seg, text) => norm(text).includes(norm(seg)) || keyWords(seg).some((w) => hasWord(w, text, "i"));
+// a captioned place: every word Capitalised ("Seal Bay", "Flinders Street Station"); matched case-sensitively
+const isPlace = (seg) => (seg.match(/[A-Za-zÀ-ÿ’'-]+/g) || []).every((w) => SMALL.has(w) || /^[A-Z]/.test(w));
+const says = (place, text) => text.includes(place) || keyWords(place).some((w) => /^[A-Z]/.test(w) && hasWord(w, text, ""));
+
+function photoScriptMismatches(p, credits) {
+  const script = (s) => (p.script || []).filter((b) => b.slide === s || b.type === s)
+    .flatMap((b) => (b.paras || []).map((x) => (Array.isArray(x) ? x[0] : x))).join(" ");
+  const said = ORDER.map((s) => words(p[s]) + " " + script(s));
+  // every photo, with the words that sit next to it (an evidence case's own words, or the whole slide)
+  const units = [];
+  ORDER.forEach((s, i) => {
+    const walk = (v, near) => {
+      if (!v || typeof v !== "object") return;
+      if (Array.isArray(v)) return v.forEach((x) => walk(x, near));
+      const here = v !== p[s] && (v.photo || v.photos) ? words(v) : near;
+      for (const [k, x] of Object.entries(v)) {
+        if (k === "photo") units.push({ s, i, r: photoRef(x), near: here });
+        else if (k === "photos" && Array.isArray(x)) x.forEach((y) => units.push({ s, i, r: photoRef(y), near: here }));
+        else walk(x, here);
+      }
+    };
+    walk(p[s], said[i]);
+  });
+  const places = [...new Set(units.flatMap((u) => (u.r && u.r.caption ? segments(u.r.caption) : [])).filter(isPlace))];
+  const out = [];
+  for (const { s, i, r, near } of units) {
+    if (!r || !r.key) continue;
+    const fromFile = !r.caption;
+    const label = r.caption || ((credits[r.key] || {}).title || "").replace(/^File:/, "").replace(/\.[a-z]{3,4}$/i, "")
+      .replace(/\(\d+\)/g, "").replace(/([a-z])([A-Z])/g, "$1 $2").trim();
+    const segs = segments(label);
+    if (!segs.length) continue;
+    const before = s === "cover" ? said[0] : said.slice(0, i + 1).join(" ");
+    if (segs.some((x) => named(x, before))) continue;
+    const show = label + (fromFile ? " (file name)" : "");
+    const later = ORDER.slice(i + 1).find((_, j) => segs.some((x) => named(x, said[i + 1 + j])));
+    if (later) { out.push({ section: s, label: show, where: `the script first names it on the ${later} slide` }); continue; }
+    const other = places.find((pl) => !segs.some((x) => named(pl, x) || named(x, pl)) && says(pl, near));
+    if (other) out.push({ section: s, label: show, where: `this slide talks about ${other}, which the photo does not show` });
+  }
+  return out;
+}
+
 function run(proj) {
   const g = proj.content;
   let ok = !proj.errors.length;
@@ -99,6 +174,10 @@ function run(proj) {
     if (noFile.length) line("!", `photos missing in img/raw/: ${noFile.join(", ")} (placeholders will show)`);
     if (noCredit.length) line("!", `photos without a credit in img/credits.json: ${noCredit.join(", ")}`);
     if (!noFile.length && !noCredit.length && keysUsed.size) line("✓", `${keysUsed.size} photos, all credited`);
+    // photo ↔ script: what the audience sees must be what the speaker is talking about
+    const off = photoScriptMismatches(p, proj.credits || {});
+    off.forEach((m) => line("!", `${m.section} slide photo “${m.label}”: ${m.where}. A photo must show what the script says on its slide: swap the photo or fix the caption.`));
+    if (!off.length && keysUsed.size) line("✓", "every photo matches what its slide's script talks about");
     // enough photos for a photo on every slide: cover 2, solution 1, one per evidence case, challenges 1, conclusion 1, thank you 1
     const spare = (pools[g.people.indexOf(p)] || []).length, have = new Set(placedRefs(p).map((r) => r.key)).size + spare;
     const want = 6 + Math.max(2, (p.evidence.cases || []).length);
@@ -121,4 +200,4 @@ function run(proj) {
   return ok;
 }
 
-module.exports = { run, citesIn, refKey, matches };
+module.exports = { run, citesIn, refKey, matches, photoScriptMismatches };

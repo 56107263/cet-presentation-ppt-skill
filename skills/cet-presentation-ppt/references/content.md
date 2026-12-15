@@ -32,7 +32,7 @@ Start from `cetppt new <folder>` (it copies `templates/content.template.js`). A 
 | `pron[[word, how]]`, `qa[[q, a]]`, `facts[[fact, source]]` | Word files |
 | `refs[[normal, italic, normal]]` | Slide 6 and Word files |
 
-**Photos** are written as `"key"` or `["key", "caption", "position"]`. The file is `img/raw/<key>.jpg` and the credit comes from `img/credits.json`. For a photo the user took themselves, add `"<key>": { "own": true }` to `credits.json`: no credit line is printed for it. Position is `centre` (default), `top`, `bottom`, `left` or `right`, and sets which part survives the crop.
+**Photos** are written as `"key"` or `["key", "caption", "position"]`. The file is `img/raw/<key>.jpg` and the credit comes from `img/credits.json`. For a photo the user took themselves, add `"<key>": { "own": true }` to `credits.json`: no credit line is printed for it. Position is `centre` (default), `top`, `bottom`, `left` or `right`, and sets which part survives the crop. Name the place in the caption ("Seal Bay, Kangaroo Island"): `check` compares it with the script for that slide, and each photo must show what the speaker talks about on its slide (cover photos only what the cover script names).
 
 Every slide except References has a photo spot, so plan about 9 different photos per presenter (cover 2, solution 1, one per evidence case, challenges 1, conclusion 1, thank you 1). A spot that `content.js` leaves empty takes a **spare**: first the presenter's own `photos: ["key", …]` list (next to `name`), then any photo in `img/raw/` that no slide names, shared out between presenters. A spare is used once only. When the words on a slide would not fit next to an extra photo, the engine leaves that photo out: the text always comes first.
 

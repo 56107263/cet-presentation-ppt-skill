@@ -14,7 +14,7 @@ An open-source skill that works in **both Claude Code and Codex**. It takes a st
   - in-text citations ↔ reference list
   - APA 7 slips
   - how recent the sources are
-  - photo credits
+  - photo credits, and whether each photo shows what the script says on its slide
   - text that may not fit
 - **Photos from Wikimedia Commons.** Author and licence are recorded automatically, and credits print at the bottom of each slide. **Every slide except References carries a photo.** Plan about 9 per presenter; photos you don't place yourself fill the empty photo spots, never twice.
 - **14 styles**, each with 4 layouts. Photos always stay in colour.
@@ -46,6 +46,7 @@ These rules come from preparing real class presentations: the structure teachers
 - Each slide's kicker shows the presenter's name. The deck ends with References → Thank you.
 - Groups: **one shared style, a different layout for each presenter**. The next group for the same user gets a different style.
 - Titles and labels are **never smaller** than the content under them. No overlapping or overflowing text: checked automatically, then rendered and reviewed slide by slide.
+- **The slide matches the script.** Each photo shows what the speaker talks about on that slide; a place never appears before the slide that names it. Checked automatically, then reviewed slide by slide.
 
 **Word files**
 - One per presenter: cue card on the left, English script on the right with the Chinese meaning under each paragraph, plus pronunciation and likely questions.
